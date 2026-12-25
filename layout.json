@@ -1,0 +1,20 @@
+{
+  "units": "inches",
+  "note": "Spacing only. 'Exposed' means bare pipe you can see between two fittings. Change a number, save, reload the page, then run 'npm test'.",
+  "tanks": { "spacing": 37, "front_exposed": 0.4, "rear_exposed": 0.6, "valve_exposed": 0.5, "hot_exposed": 3, "relief_exposed": 1, "relief_above_floor": 6 },
+  "heaters": { "case_bottom_height": 62, "spacing": 30, "gap_to_pumps": 20, "cold_exposed": 1, "hot_exposed": 1.5, "vent_exposed": 8, "drain_forward": 3.2, "drain_above_floor": 6 },
+  "pumps": { "header_left_of_tank": 40, "first_above_main": 10, "spacing": 9.5, "tee_exposed": 0.5, "to_check_exposed": 3, "check_exposed": 0.5, "header_stub": 2 },
+  "mains": { "heated_riser_left_of_tank": 24, "city_tee_left_of_tank": 20, "mixing_exposed": 14, "mixing_cold_exposed": 3, "stub_exposed": 8, "capped_end_exposed": 3, "cap_exposed": 1.5 },
+  "city_line": { "forward": 14, "elbow_to_recirc_exposed": 2, "tee_to_tee_exposed": 9, "tee_to_check_exposed": 8, "check_to_valve_exposed": 2, "stub_exposed": 6 },
+  "recirculating_line": { "forward": 9, "elbow_to_check_exposed": 3, "check_to_pump_exposed": 2, "stub_exposed": 5 },
+  "expansion": { "right": -4, "forward": 21 },
+  "stand": { "post_size": 1, "post_spacing": 14, "foot_length": 22, "foot_forward": 8, "bar_from_case_edge": 4, "plate_gap": 0.6 },
+  "electrical": { "post_size": 0.75, "base_size": 7, "control_left_of_tank": 31, "control_z": 6, "outlet_height": 30, "aquastat_height": 38, "pump_control_height": 47, "pump_control": [8, 9, 4] },
+  "allowances": { "status": "estimated", "vent_socket_depth": 1.5 },
+  "checks": { "joint_tolerance": 0.001, "overlap_tolerance": 0.03, "min_exposed": 0.25, "handle_clearance": 0.25 },
+  "appearance": {
+    "press_bead": 0.1, "press_wall": 0.07, "handle_width": 0.62, "handle_thickness": 0.12, "stem_radius": 0.24,
+    "bolt_radius": 0.22, "arrow_length": 1.5, "cable_radius": 0.13, "corrugation_pitch": 0.26, "corrugation_depth": 0.09,
+    "explode_scale": 0.6
+  }
+}

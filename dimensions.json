@@ -1,0 +1,2279 @@
+{
+  "units": "inches",
+  "note": "status 'verified' = main sizes read from the source. Any single number not in the source is listed in estimated_fields.",
+  "npt": {
+    "standard": "ASME B1.20.1",
+    "source_url": "https://support.boshart.com/what-is-the-proper-thread-engagement-for-npt-national-tapered-pipe-threads-to-asme-b.1.20.1-standard",
+    "status": "verified",
+    "tolerance": "plus or minus one turn on each thread",
+    "sizes": {
+      "1/2": {
+        "od": 0.84,
+        "tpi": 14,
+        "L1": 0.32,
+        "L3": 0.2143,
+        "engagement": 0.5343
+      },
+      "3/4": {
+        "od": 1.05,
+        "tpi": 14,
+        "L1": 0.339,
+        "L3": 0.2143,
+        "engagement": 0.5533
+      },
+      "1": {
+        "od": 1.315,
+        "tpi": 11.5,
+        "L1": 0.4,
+        "L3": 0.2609,
+        "engagement": 0.6609
+      },
+      "1-1/2": {
+        "od": 1.9,
+        "tpi": 11.5,
+        "L1": 0.42,
+        "L3": 0.2609,
+        "engagement": 0.6809
+      },
+      "2": {
+        "od": 2.375,
+        "tpi": 11.5,
+        "L1": 0.436,
+        "L3": 0.2609,
+        "engagement": 0.6969
+      }
+    }
+  },
+  "press_insertion": {
+    "note": "Each fitting uses its own sheet value (L - A). These are the Viega chart values, used where a sheet has none.",
+    "source_url": "https://www.afsupply.com/pub/media/catalog/product/matridtech/viega/install/VI77697.pdf",
+    "status": "verified",
+    "sizes": {
+      "3/4": 0.875,
+      "1": 0.875,
+      "1-1/2": 1.4375
+    }
+  },
+  "parts": [
+    {
+      "id": "tank",
+      "part": "Storage tank, 119 gal",
+      "model": "A. O. Smith TJV-120M",
+      "length": null,
+      "width": null,
+      "height": 62,
+      "diameter": 29.375,
+      "ports": [
+        {
+          "name": "drain",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "side": "front",
+            "height": 3.5,
+            "x": -7.3
+          }
+        },
+        {
+          "name": "capped",
+          "size": "2 NPT",
+          "type": "female",
+          "position": {
+            "side": "front",
+            "height": 4.125,
+            "x": 0
+          }
+        },
+        {
+          "name": "to_pump",
+          "size": "2 NPT",
+          "type": "female",
+          "position": {
+            "side": "front",
+            "height": 11,
+            "x": 0
+          }
+        },
+        {
+          "name": "aquastat_well",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "side": "front",
+            "height": 15,
+            "x": -7.3
+          }
+        },
+        {
+          "name": "hot_return",
+          "size": "2 NPT",
+          "type": "female",
+          "position": {
+            "side": "front",
+            "height": 42.25,
+            "x": 0
+          }
+        },
+        {
+          "name": "relief",
+          "size": "1 NPT",
+          "type": "female",
+          "position": {
+            "side": "front",
+            "height": 54.25,
+            "x": 10.2
+          }
+        },
+        {
+          "name": "cold_in",
+          "size": "2 NPT",
+          "type": "female",
+          "position": {
+            "side": "rear",
+            "height": 4.125,
+            "x": 0
+          }
+        },
+        {
+          "name": "hot_out",
+          "size": "2 NPT",
+          "type": "female",
+          "position": {
+            "side": "top",
+            "height": 62,
+            "x": 0
+          }
+        },
+        {
+          "name": "anode",
+          "size": "3/4 NPT",
+          "type": "plug",
+          "position": {
+            "side": "top",
+            "height": 62,
+            "x": 8
+          }
+        }
+      ],
+      "extra": {
+        "port_face_recess_from_jacket": 0
+      },
+      "source_url": "https://cdn.bath1.com/pdf/aosmith/Hot_Water_Storage_Tanks_Spec_Sheet_(AOSTT35100).pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "ports[drain,aquastat_well,relief,anode].position.x",
+        "extra.port_face_recess_from_jacket"
+      ],
+      "note": "All port heights, port sizes, height and diameter are printed on the drawing. The sideways offsets are not printed: scaled from the drawing. How deep the threads sit behind the jacket is not given: assumed flush."
+    },
+    {
+      "id": "heater",
+      "part": "Tankless water heater, indoor",
+      "model": "Rinnai CX199IN",
+      "length": 11.41,
+      "width": 18.5,
+      "height": 25.75,
+      "diameter": null,
+      "ports": [
+        {
+          "name": "condensate",
+          "size": "1/2 NPT",
+          "type": "male",
+          "position": {
+            "side": "bottom",
+            "x": -7.13,
+            "from_back": 5.32,
+            "drop": 1.0
+          }
+        },
+        {
+          "name": "hot_out",
+          "size": "3/4 NPT",
+          "type": "male",
+          "position": {
+            "side": "bottom",
+            "x": -5.1,
+            "from_back": 6.2,
+            "drop": 1.5
+          }
+        },
+        {
+          "name": "cold_in",
+          "size": "3/4 NPT",
+          "type": "male",
+          "position": {
+            "side": "bottom",
+            "x": -0.37,
+            "from_back": 3.6,
+            "drop": 1.5
+          }
+        },
+        {
+          "name": "gas",
+          "size": "3/4 NPT",
+          "type": "male",
+          "position": {
+            "side": "bottom",
+            "x": 5.6,
+            "from_back": 2.83,
+            "drop": 1.5
+          }
+        },
+        {
+          "name": "exhaust",
+          "size": "2 PVC",
+          "type": "female",
+          "position": {
+            "side": "top",
+            "x": 0,
+            "from_back": 6.08,
+            "rise": 2.53
+          }
+        },
+        {
+          "name": "air_intake",
+          "size": "2 PVC",
+          "type": "female",
+          "position": {
+            "side": "top",
+            "x": -5.91,
+            "from_back": 6.08,
+            "rise": 1.39
+          }
+        }
+      ],
+      "extra": {
+        "overall_height_with_connections": 30.11,
+        "bracket_height": 28.72,
+        "bracket_offset": 0.6
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Rinnai-CX199IN-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "ports[condensate,hot_out,cold_in,gas].position.drop",
+        "ports[air_intake].position.from_back"
+      ],
+      "note": "x is measured from the center line, seen from the FRONT, negative = left. Order left to right is condensate, hot, cold, gas: the reverse of PDF page 1. Exact drop of each stub below the case is not printed (lowest item is 1.83)."
+    },
+    {
+      "id": "pump",
+      "part": "Bronze circulator, 1/6 HP 115 V",
+      "model": "Bell & Gossett PL-36B (1BL003LF)",
+      "length": 6.375,
+      "width": 8.625,
+      "height": null,
+      "diameter": 4.375,
+      "ports": [
+        {
+          "name": "suction",
+          "size": "2-bolt flange",
+          "type": "flange",
+          "position": {
+            "end": "face"
+          }
+        },
+        {
+          "name": "discharge",
+          "size": "2-bolt flange",
+          "type": "flange",
+          "position": {
+            "end": "face"
+          }
+        }
+      ],
+      "extra": {
+        "A_overall": 8.625,
+        "B_flange_to_flange": 6.375,
+        "C_motor_end_to_flange_center": 7.125,
+        "D": 4.1875,
+        "E": 4.375,
+        "conduit_box_above_center": 3.5,
+        "flange_thickness": 0.5
+      },
+      "source_url": "https://cdn11.bigcommerce.com/s-h7xitcpvze/content/products/specifications/bg1bl001.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "extra.flange_thickness"
+      ],
+      "note": "Manufacturer marks these as approximate. Motor shaft must be horizontal."
+    },
+    {
+      "id": "recirc_pump",
+      "part": "Circulating pump, stainless, 115 V",
+      "model": "Ecocirc N 20-18F (60B0G1031)",
+      "length": 6.38,
+      "width": 3.54,
+      "height": null,
+      "diameter": null,
+      "ports": [
+        {
+          "name": "suction",
+          "size": "2-bolt flange",
+          "type": "flange",
+          "position": {
+            "end": "face"
+          }
+        },
+        {
+          "name": "discharge",
+          "size": "2-bolt flange",
+          "type": "flange",
+          "position": {
+            "end": "face"
+          }
+        }
+      ],
+      "extra": {
+        "A_overall": 6.38,
+        "B_center_to_flange": 3.54,
+        "E_center_to_motor_end": 4.57,
+        "F_overall_depth": 5.9,
+        "H_width": 3.54,
+        "I_center_to_box_top": 3.74,
+        "flange_width": 3.74,
+        "bolt_spacing": 3.15,
+        "flange_thickness": 0.4
+      },
+      "source_url": "https://prod.xylem.com/siteassets/brand/goulds-water-technology/resources/submittal/ecocirc--ecocirc-high-efficiency-wet-rotator-circulator-pump-w-ecm-submittal-gwt-ecosub-576-r1.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "extra.flange_thickness"
+      ],
+      "note": "Motor shaft must be level. The pump has a cord, so it needs an outlet nearby. A loose 1 in check valve comes in the box. It is not built in and not in this model. The sheet does not say which flange is the outlet: the longer side is used."
+    },
+    {
+      "id": "pump_flange",
+      "part": "Pump isolation flange valve, dielectric, 1 in",
+      "model": "Grundfos 96806131",
+      "length": 2.89,
+      "width": null,
+      "height": null,
+      "diameter": 2.0,
+      "ports": [
+        {
+          "name": "pipe",
+          "size": "1 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "pump",
+          "size": "2-bolt flange GF 15/26",
+          "type": "flange",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "bolt_spacing": 3.0,
+        "flange_width": 4.44,
+        "flange_thickness": 0.31,
+        "gasket_thickness": 0.125,
+        "seal_face_id_max": 1.297,
+        "seal_face_od_min": 1.5
+      },
+      "source_url": "https://xrefs3.plumbersstock.com/Grundfos/29215_PROD_FILE.pdf",
+      "status": "estimated",
+      "estimated_fields": [
+        "length",
+        "diameter",
+        "extra.flange_width",
+        "extra.flange_thickness",
+        "extra.gasket_thickness"
+      ],
+      "note": "Grundfos prints only the 3.0 bolt spacing and seal face sizes. Length and width borrowed from the matching B&G IF-1 flange (2-57/64 and 4-7/16). One kit = 2 valves."
+    },
+    {
+      "id": "flange_drain",
+      "part": "3/4 in flange shutoff valve with drain",
+      "model": "Webstone 41413W (from kit 41413WKIT)",
+      "length": 2.75,
+      "width": null,
+      "height": 2.375,
+      "diameter": 1.6,
+      "ports": [
+        {
+          "name": "pipe",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "pump",
+          "size": "2-bolt flange",
+          "type": "flange",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "handle_length": 2.5,
+        "flange_width": 4.125,
+        "flange_thickness": 0.375,
+        "bolt_spacing": 3.15,
+        "gasket_thickness": 0.125,
+        "drain_reach": 2.75,
+        "drain_diameter": 1.0
+      },
+      "source_url": "https://res.cloudinary.com/dzhpkjoqj/Nibco/H-x141_ZSpec.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter",
+        "extra.gasket_thickness",
+        "extra.drain_diameter"
+      ],
+      "note": "Goes on the building side of the pump. The drain is closed with its cap."
+    },
+    {
+      "id": "flange_34",
+      "part": "3/4 in flange shutoff valve, no drain",
+      "model": "Webstone 41403W (from kit 41413WKIT)",
+      "length": 2.375,
+      "width": null,
+      "height": 2.8125,
+      "diameter": 1.6,
+      "ports": [
+        {
+          "name": "pipe",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "pump",
+          "size": "2-bolt flange",
+          "type": "flange",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "handle_length": 3.875,
+        "flange_width": 4.125,
+        "flange_thickness": 0.4375,
+        "bolt_spacing": 3.15,
+        "gasket_thickness": 0.125
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Webstone%20-%2051413%20-%20Brochure.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter",
+        "extra.gasket_thickness"
+      ],
+      "note": "Goes between the pump and the 3/4 check valve. Sizes are from the 41403 row of the maker's brochure."
+    },
+    {
+      "id": "isolation_cold",
+      "part": "Cold isolation valve",
+      "model": "Rheem RTG20326 (cold)",
+      "length": 3.5,
+      "width": null,
+      "height": 1.6,
+      "diameter": 1.4,
+      "ports": [
+        {
+          "name": "heater_union",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "A",
+            "from_center": 2.28
+          }
+        },
+        {
+          "name": "pipe",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "B",
+            "from_center": 1.22
+          }
+        }
+      ],
+      "extra": {
+        "handle_length": 2.28
+      },
+      "source_url": "https://images.thdstatic.com/catalog/pdfImages/7b/7bdae2ea-1905-4743-b62c-0758e62c282e.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": "height = center to top of handle."
+    },
+    {
+      "id": "isolation_hot",
+      "part": "Hot isolation valve with relief port",
+      "model": "Rheem RTG20326 (hot)",
+      "length": 3.5,
+      "width": null,
+      "height": 1.6,
+      "diameter": 1.4,
+      "ports": [
+        {
+          "name": "heater_union",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "A",
+            "from_center": 2.28
+          }
+        },
+        {
+          "name": "pipe",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "B",
+            "from_center": 1.22
+          }
+        },
+        {
+          "name": "relief",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "side",
+            "from_center": 1.4
+          }
+        }
+      ],
+      "extra": {
+        "handle_length": 2.28
+      },
+      "source_url": "https://images.thdstatic.com/catalog/pdfImages/7b/7bdae2ea-1905-4743-b62c-0758e62c282e.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": ""
+    },
+    {
+      "id": "heater_relief",
+      "part": "Pressure relief valve (in kit), 150 psi",
+      "model": "Rheem RTG20326 (PRV)",
+      "length": null,
+      "width": null,
+      "height": 3.2,
+      "diameter": 1.4,
+      "ports": [
+        {
+          "name": "inlet",
+          "size": "3/4 NPT",
+          "type": "male",
+          "position": {
+            "from_center": 1.5
+          }
+        },
+        {
+          "name": "outlet",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "from_center": 1.1
+          }
+        }
+      ],
+      "extra": {},
+      "source_url": "https://images.thdstatic.com/catalog/pdfImages/7b/7bdae2ea-1905-4743-b62c-0758e62c282e.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": ""
+    },
+    {
+      "id": "flex",
+      "part": "1 in corrugated stainless flex, 24 in",
+      "model": "Eastman 447524",
+      "length": 24,
+      "width": null,
+      "height": null,
+      "diameter": 1.25,
+      "ports": [
+        {
+          "name": "bottom",
+          "size": "1 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "top",
+          "size": "1 NPT",
+          "type": "female",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "nut_af": 1.6,
+        "nut_height": 0.9
+      },
+      "source_url": "https://assets.freshwatersystems.com/image/upload/s--JLWf2oqS--/efunqwtlpmubuiekn6m4.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter",
+        "extra.nut_af",
+        "extra.nut_height"
+      ],
+      "note": "Length and end sizes are from the sheet. It prints no outside size, nut size or smallest bend. Rated 125 psi, 40 to 160 F."
+    },
+    {
+      "id": "control",
+      "part": "Temperature control (aquastat)",
+      "model": "Ranco ETC-111000-000",
+      "length": 2.48,
+      "width": 2.7,
+      "height": 6.52,
+      "diameter": null,
+      "ports": [
+        {
+          "name": "conduit",
+          "size": "1/2 conduit",
+          "type": "knockout",
+          "position": {
+            "end": "bottom"
+          }
+        }
+      ],
+      "extra": {
+        "sensor_length": 2.0,
+        "sensor_diameter": 0.25,
+        "sensor_cable": 96
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Ranco-ETC-111000-000-Install-Instructions.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": ""
+    },
+    {
+      "id": "well",
+      "part": "Aquastat well",
+      "model": "OMI 121371B",
+      "length": 3.0,
+      "width": null,
+      "height": null,
+      "diameter": 0.375,
+      "ports": [
+        {
+          "name": "tank",
+          "size": "3/4 NPT",
+          "type": "male",
+          "position": {
+            "end": "A"
+          }
+        }
+      ],
+      "extra": {
+        "insertion": 3.0,
+        "insulation_depth": 1.5,
+        "shell_id": 0.375,
+        "overall_length": 5.0,
+        "shell_od": 0.5
+      },
+      "source_url": "https://www.supplyhouse.com/OMI-Parts-121371B-OMI-3-4-Aquastat-Well",
+      "status": "verified",
+      "estimated_fields": [
+        "extra.overall_length",
+        "extra.shell_od"
+      ],
+      "note": "length = insertion length. diameter = inside of the tube."
+    },
+    {
+      "id": "drain",
+      "part": "Tank drain valve",
+      "model": "Everbilt AFWHDV3",
+      "length": 3.5,
+      "width": null,
+      "height": null,
+      "diameter": 1.3,
+      "ports": [
+        {
+          "name": "tank",
+          "size": "3/4 NPT",
+          "type": "male",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "hose",
+          "size": "3/4 hose thread",
+          "type": "male",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {},
+      "source_url": "https://www.homedepot.com/p/329674084",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": "Length is from the store page. The maker's sheet has no dimensions."
+    },
+    {
+      "id": "ball_1",
+      "part": "1 in shutoff, threaded",
+      "model": "Bluefin BVT100",
+      "length": 2.97,
+      "width": null,
+      "height": 2.25,
+      "diameter": 1.7,
+      "ports": [
+        {
+          "name": "a",
+          "size": "1 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "1 NPT",
+          "type": "female",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "bore": 0.984,
+        "handle_length": 4.29
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-BVT100-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": ""
+    },
+    {
+      "id": "ball_34",
+      "part": "3/4 in shutoff, threaded",
+      "model": "Bluefin BVT075",
+      "length": 2.52,
+      "width": null,
+      "height": 2.09,
+      "diameter": 1.45,
+      "ports": [
+        {
+          "name": "a",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "bore": 0.748,
+        "handle_length": 4.29
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-BVT075-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": "The expansion tank screws into it."
+    },
+    {
+      "id": "ball_112",
+      "part": "1-1/2 in shutoff, press",
+      "model": "Homewerks 116-6-112-112",
+      "length": 7.0,
+      "width": null,
+      "height": 2.94,
+      "diameter": 2.69,
+      "ports": [
+        {
+          "name": "a",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "handle_length": 5.19,
+        "insertion": 1.4375
+      },
+      "source_url": "https://www.homedepot.com/p/313607142",
+      "status": "estimated",
+      "estimated_fields": [
+        "length",
+        "height",
+        "diameter",
+        "extra.handle_length",
+        "extra.insertion"
+      ],
+      "note": "Store says 'Product Length 7 in' and has no drawing. That may include the handle: a similar Watts valve body is 5-3/16. Other sizes borrowed from Watts 88005497."
+    },
+    {
+      "id": "check_1",
+      "part": "1 in check valve, spring, press",
+      "model": "Legend 105-455NL",
+      "length": 3.39,
+      "width": null,
+      "height": null,
+      "diameter": 1.77,
+      "ports": [
+        {
+          "name": "in",
+          "size": "1 press",
+          "type": "press",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "out",
+          "size": "1 press",
+          "type": "press",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "insertion": 0.875
+      },
+      "source_url": "https://res.cloudinary.com/dzhpkjoqj/Legend/P-450NL_SPEC.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": ""
+    },
+    {
+      "id": "check_112",
+      "part": "1-1/2 in check valve, spring, press",
+      "model": "Legend 105-457NL",
+      "length": 4.69,
+      "width": null,
+      "height": null,
+      "diameter": 2.62,
+      "ports": [
+        {
+          "name": "in",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "out",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "insertion": 1.4375
+      },
+      "source_url": "https://res.cloudinary.com/dzhpkjoqj/Legend/P-450NL_SPEC.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": ""
+    },
+    {
+      "id": "check_34",
+      "part": "3/4 in check valve, swing, press",
+      "model": "Bluefin PRSC075",
+      "length": 3.26,
+      "width": null,
+      "height": 1.55,
+      "diameter": 1.5,
+      "ports": [
+        {
+          "name": "in",
+          "size": "3/4 press",
+          "type": "press",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "out",
+          "size": "3/4 press",
+          "type": "press",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "bore": 0.71,
+        "insertion": 0.875
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-PRSC075-Specification-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter",
+        "extra.insertion"
+      ],
+      "note": ""
+    },
+    {
+      "id": "union",
+      "part": "1-1/2 in press dielectric union",
+      "model": "Legend 301-107PNL (P-571NL)",
+      "length": 3.5,
+      "width": null,
+      "height": null,
+      "diameter": 3.51,
+      "ports": [
+        {
+          "name": "thread",
+          "size": "1-1/2 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "press",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "insertion": 1.38
+      },
+      "source_url": "https://res.cloudinary.com/dzhpkjoqj/Legend/P-571NL_SPEC.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "diameter is measured across the corners of the nut. Rated 200 psi up to 180 F."
+    },
+    {
+      "id": "nip_2x4",
+      "part": "Brass nipple 2 x 4 in",
+      "model": "Bluefin BRN200-400",
+      "length": 4,
+      "width": null,
+      "height": null,
+      "diameter": 2.375,
+      "ports": [
+        {
+          "name": "a",
+          "size": "2 NPT",
+          "type": "male",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "2 NPT",
+          "type": "male",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {},
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin_BRN_SpecSheet_Rev26.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": ""
+    },
+    {
+      "id": "nip_112x3",
+      "part": "Brass nipple 1-1/2 x 3 in",
+      "model": "Bluefin BRN150-300",
+      "length": 3,
+      "width": null,
+      "height": null,
+      "diameter": 1.9,
+      "ports": [
+        {
+          "name": "a",
+          "size": "1-1/2 NPT",
+          "type": "male",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "1-1/2 NPT",
+          "type": "male",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {},
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin_BRN_SpecSheet_Rev26.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": ""
+    },
+    {
+      "id": "nip_1x3",
+      "part": "Brass nipple 1 x 3 in",
+      "model": "Bluefin BRN100-300",
+      "length": 3,
+      "width": null,
+      "height": null,
+      "diameter": 1.315,
+      "ports": [
+        {
+          "name": "a",
+          "size": "1 NPT",
+          "type": "male",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "1 NPT",
+          "type": "male",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {},
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin_BRN_SpecSheet_Rev26.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "One between each 1 in shutoff and its flex line."
+    },
+    {
+      "id": "nip_1x2",
+      "part": "Brass nipple 1 x 2 in",
+      "model": "Bluefin BRN100-200",
+      "length": 2,
+      "width": null,
+      "height": null,
+      "diameter": 1.315,
+      "ports": [
+        {
+          "name": "a",
+          "size": "1 NPT",
+          "type": "male",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "1 NPT",
+          "type": "male",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {},
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin_BRN_SpecSheet_Rev26.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Part of the 1 to 3/4 reducer. Screws into the flex line."
+    },
+    {
+      "id": "nip_34x2",
+      "part": "Brass nipple 3/4 x 2 in",
+      "model": "Bluefin BRN075-200",
+      "length": 2,
+      "width": null,
+      "height": null,
+      "diameter": 1.05,
+      "ports": [
+        {
+          "name": "a",
+          "size": "3/4 NPT",
+          "type": "male",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "3/4 NPT",
+          "type": "male",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {},
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin_BRN_SpecSheet_Rev26.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Two in the 1 to 3/4 reducers, one under the expansion tank shutoff."
+    },
+    {
+      "id": "coup_2x112",
+      "part": "Brass coupling 2 x 1-1/2",
+      "model": "Bluefin BRC200-150",
+      "length": 2.05,
+      "width": null,
+      "height": null,
+      "diameter": 2.96,
+      "ports": [
+        {
+          "name": "a",
+          "size": "2 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "1-1/2 NPT",
+          "type": "female",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "small_end_diameter": 2.43
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/BRC200-150.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter",
+        "extra.small_end_diameter"
+      ],
+      "note": ""
+    },
+    {
+      "id": "coup_1x34",
+      "part": "Brass coupling 1 x 3/4 (the 1 to 3/4 reducer)",
+      "model": "Bluefin BRC100-075",
+      "length": 1.57,
+      "width": null,
+      "height": null,
+      "diameter": 1.7,
+      "ports": [
+        {
+          "name": "a",
+          "size": "1 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "small_end_diameter": 1.42
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-BRC100-075-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter",
+        "extra.small_end_diameter"
+      ],
+      "note": "The middle of the 1 to 3/4 reducer."
+    },
+    {
+      "id": "cap_2",
+      "part": "Brass cap 2 in",
+      "model": "Bluefin BRCP200",
+      "length": 1.34,
+      "width": null,
+      "height": null,
+      "diameter": 2.96,
+      "ports": [
+        {
+          "name": "a",
+          "size": "2 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        }
+      ],
+      "extra": {},
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/BRCP200.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": ""
+    },
+    {
+      "id": "ell_1",
+      "part": "1 in press elbow",
+      "model": "Bluefin CP90E100",
+      "length": 2.22,
+      "width": null,
+      "height": null,
+      "diameter": null,
+      "ports": [
+        {
+          "name": "a",
+          "size": "1 press",
+          "type": "press",
+          "position": {
+            "end": "A",
+            "from_center": 2.22
+          }
+        },
+        {
+          "name": "b",
+          "size": "1 press",
+          "type": "press",
+          "position": {
+            "end": "B",
+            "from_center": 2.22
+          }
+        }
+      ],
+      "extra": {
+        "A_center_to_stop": 1.3,
+        "L_center_to_end": 2.22,
+        "insertion": 0.92
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CP90E100-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": ""
+    },
+    {
+      "id": "ell_112",
+      "part": "1-1/2 in press elbow",
+      "model": "Bluefin CP90E150",
+      "length": 3.23,
+      "width": null,
+      "height": null,
+      "diameter": null,
+      "ports": [
+        {
+          "name": "a",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "A",
+            "from_center": 3.23
+          }
+        },
+        {
+          "name": "b",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "B",
+            "from_center": 3.23
+          }
+        }
+      ],
+      "extra": {
+        "A_center_to_stop": 1.77,
+        "L_center_to_end": 3.23,
+        "insertion": 1.46
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CP90E150-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Only if a 1-1/2 line turns. None are used in this layout."
+    },
+    {
+      "id": "ell_34",
+      "part": "3/4 in press elbow",
+      "model": "Bluefin CP90E075",
+      "length": 1.97,
+      "width": null,
+      "height": null,
+      "diameter": null,
+      "ports": [
+        {
+          "name": "a",
+          "size": "3/4 press",
+          "type": "press",
+          "position": {
+            "end": "A",
+            "from_center": 1.97
+          }
+        },
+        {
+          "name": "b",
+          "size": "3/4 press",
+          "type": "press",
+          "position": {
+            "end": "B",
+            "from_center": 1.97
+          }
+        }
+      ],
+      "extra": {
+        "A_center_to_stop": 1.02,
+        "L_center_to_end": 1.97,
+        "insertion": 0.95
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CP90E075-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Corner of the recirculating line. Your list says 1 or more."
+    },
+    {
+      "id": "tee_112",
+      "part": "1-1/2 x 1-1/2 x 3/4 press tee",
+      "model": "Bluefin CPT150-150-075",
+      "length": 4.26,
+      "width": null,
+      "height": null,
+      "diameter": null,
+      "ports": [
+        {
+          "name": "run_a",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "A",
+            "from_center": 2.13
+          }
+        },
+        {
+          "name": "run_b",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "B",
+            "from_center": 2.13
+          }
+        },
+        {
+          "name": "branch",
+          "size": "3/4 press",
+          "type": "press",
+          "position": {
+            "end": "side",
+            "from_center": 2.09
+          }
+        }
+      ],
+      "extra": {
+        "A1": 0.67,
+        "A3": 1.14,
+        "insertion_run": 1.46,
+        "insertion_branch": 0.95
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CPT150-150-075-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "For the recirculating line."
+    },
+    {
+      "id": "tee_exp",
+      "part": "1-1/2 x 1-1/2 x 3/4 press tee, threaded branch",
+      "model": "Viega 79785",
+      "length": 4.72,
+      "width": null,
+      "height": null,
+      "diameter": 1.45,
+      "ports": [
+        {
+          "name": "run_a",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "A",
+            "from_center": 2.36
+          }
+        },
+        {
+          "name": "run_b",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "B",
+            "from_center": 2.36
+          }
+        },
+        {
+          "name": "branch",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "side",
+            "from_center": 1.85
+          }
+        }
+      ],
+      "extra": {
+        "A": 0.94,
+        "A1": 1.3,
+        "insertion_run": 1.42
+      },
+      "source_url": "https://bim.viega.us/item/tees-2/propress-tee-p-x-p-x-fpt-model-2917-2zl/79785-1",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": "For the expansion line. diameter = outside of the threaded branch."
+    },
+    {
+      "id": "cu_34",
+      "part": "3/4 in copper pipe, Type L",
+      "model": "ASTM B88",
+      "length": null,
+      "width": null,
+      "height": null,
+      "diameter": 0.875,
+      "ports": [],
+      "extra": {
+        "wall": 0.045
+      },
+      "source_url": "https://engineeringtoolbox.com/astm-copper-tubes-d_779.html",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Length comes from layout.json."
+    },
+    {
+      "id": "cu_1",
+      "part": "1 in copper pipe, Type L",
+      "model": "ASTM B88",
+      "length": null,
+      "width": null,
+      "height": null,
+      "diameter": 1.125,
+      "ports": [],
+      "extra": {
+        "wall": 0.05
+      },
+      "source_url": "https://engineeringtoolbox.com/astm-copper-tubes-d_779.html",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Length comes from layout.json."
+    },
+    {
+      "id": "cu_112",
+      "part": "1-1/2 in copper pipe, Type L",
+      "model": "ASTM B88",
+      "length": null,
+      "width": null,
+      "height": null,
+      "diameter": 1.625,
+      "ports": [],
+      "extra": {
+        "wall": 0.06
+      },
+      "source_url": "https://engineeringtoolbox.com/astm-copper-tubes-d_779.html",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Length comes from layout.json."
+    },
+    {
+      "id": "pvc_2",
+      "part": "2 in PVC pipe, Schedule 40 (intake, exhaust)",
+      "model": "Charlotte 2 in x 10 ft",
+      "length": null,
+      "width": null,
+      "height": null,
+      "diameter": 2.375,
+      "ports": [],
+      "extra": {
+        "wall": 0.154
+      },
+      "source_url": "https://www.spearsmfg.com/IP-4/04%20Dimensions%20&%20Pressure%20Ratings.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": ""
+    },
+    {
+      "id": "pvc_12",
+      "part": "1/2 in PVC pipe, Schedule 40 (condensate)",
+      "model": "IPEX 1/2 in x 10 ft",
+      "length": null,
+      "width": null,
+      "height": null,
+      "diameter": 0.84,
+      "ports": [],
+      "extra": {
+        "wall": 0.109
+      },
+      "source_url": "https://www.spearsmfg.com/IP-4/04%20Dimensions%20&%20Pressure%20Ratings.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": ""
+    },
+    {
+      "id": "gas_valve",
+      "part": "3/4 in gas shutoff",
+      "model": "Homewerks VGV1LHB4",
+      "length": 2.6,
+      "width": null,
+      "height": 1.45,
+      "diameter": 1.36,
+      "ports": [
+        {
+          "name": "a",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "handle_length": 1.4
+      },
+      "source_url": "https://cdn.menardc.com/main/items/media/HOMEW010/Prod_Tech_Spec/VGV-1LH-B4B_SPEC.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": "The table says 2.60 long, the drawing on the same sheet says 2.35. Used the table."
+    },
+    {
+      "id": "gas_tee",
+      "part": "3/4 in black iron tee",
+      "model": "STZ 502061",
+      "length": 2.62,
+      "width": null,
+      "height": null,
+      "diameter": 1.46,
+      "ports": [
+        {
+          "name": "run_a",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "from_center": 1.31
+          }
+        },
+        {
+          "name": "run_b",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "from_center": 1.31
+          }
+        },
+        {
+          "name": "branch",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "from_center": 1.31
+          }
+        }
+      ],
+      "extra": {},
+      "source_url": "https://www.buyfittingsonline.com/content/Malleable-Iron-150-SM-Straight-Tees.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Class 150 standard size, from another maker's table."
+    },
+    {
+      "id": "gas_cap",
+      "part": "3/4 in black iron cap",
+      "model": "STZ 3/4 cap",
+      "length": 0.97,
+      "width": null,
+      "height": null,
+      "diameter": 1.46,
+      "ports": [
+        {
+          "name": "a",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        }
+      ],
+      "extra": {},
+      "source_url": "https://www.homedepot.com/p/316881945",
+      "status": "estimated",
+      "estimated_fields": [
+        "length",
+        "diameter"
+      ],
+      "note": "No sheet for this part. Typical Class 150 size."
+    },
+    {
+      "id": "gas_nipple",
+      "part": "3/4 x 3 in black iron nipple",
+      "model": "STZ 3/4 x 3",
+      "length": 3,
+      "width": null,
+      "height": null,
+      "diameter": 1.05,
+      "ports": [
+        {
+          "name": "a",
+          "size": "3/4 NPT",
+          "type": "male",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "3/4 NPT",
+          "type": "male",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {},
+      "source_url": "https://www.homedepot.com/p/316939780",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "3 in is the product size, 1.050 is the NPT pipe size."
+    },
+    {
+      "id": "outlet",
+      "part": "120V GFCI outlet on post",
+      "model": "Performax GFCI",
+      "length": 2.0,
+      "width": 2.75,
+      "height": 4.5,
+      "diameter": null,
+      "ports": [],
+      "extra": {},
+      "source_url": "https://www.menards.com/main/electrical/light-switches-dimmers-outlets/electrical-outlets/performax-trade-gfci-outlet/ppiwd3836/p-1642874299976803-c-9526.htm",
+      "status": "estimated",
+      "estimated_fields": [
+        "width",
+        "height",
+        "length"
+      ],
+      "note": "Typical single-gang plate. Only a marker in the model, nothing connects to its size."
+    },
+    {
+      "id": "adapt_m34",
+      "part": "3/4 in press x male adapter",
+      "model": "Bluefin CPM075",
+      "length": 1.93,
+      "width": null,
+      "height": null,
+      "diameter": 1.15,
+      "ports": [
+        {
+          "name": "press",
+          "size": "3/4 press",
+          "type": "press",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "thread",
+          "size": "3/4 NPT",
+          "type": "male",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "A": 0.905,
+        "insertion": 1.025
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CPM075-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": "One into each 3/4 in flange shutoff valve."
+    },
+    {
+      "id": "pvc_adapt",
+      "part": "1/2 in PVC female adapter, slip x thread",
+      "model": "Generic Schedule 40",
+      "length": 1.6,
+      "width": null,
+      "height": null,
+      "diameter": 1.2,
+      "ports": [
+        {
+          "name": "thread",
+          "size": "1/2 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "slip",
+          "size": "1/2 PVC",
+          "type": "socket",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "insertion": 0.69,
+        "not_on_your_list": true
+      },
+      "source_url": "https://www.spearsmfg.com/IP-4/04%20Dimensions%20&%20Pressure%20Ratings.pdf",
+      "status": "estimated",
+      "estimated_fields": [
+        "length",
+        "diameter",
+        "extra.insertion"
+      ],
+      "note": "NOT ON YOUR LIST. Needed to join the condensate pipe to the heater. No spec sheet looked up: typical size."
+    },
+    {
+      "id": "cu_2",
+      "part": "2 in copper pipe, Type L",
+      "model": "ASTM B88",
+      "length": null,
+      "width": null,
+      "height": null,
+      "diameter": 2.125,
+      "ports": [],
+      "extra": {
+        "wall": 0.07
+      },
+      "source_url": "https://engineeringtoolbox.com/astm-copper-tubes-d_779.html",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Length comes from the layout."
+    },
+    {
+      "id": "tee_221_5",
+      "part": "2 x 2 x 1-1/2 press tee",
+      "model": "Bluefin CPT200-200-150",
+      "length": 5.56,
+      "width": null,
+      "height": null,
+      "diameter": null,
+      "ports": [
+        {
+          "name": "run_a",
+          "size": "2 press",
+          "type": "press",
+          "position": {
+            "end": "A",
+            "from_center": 2.78
+          }
+        },
+        {
+          "name": "run_b",
+          "size": "2 press",
+          "type": "press",
+          "position": {
+            "end": "B",
+            "from_center": 2.78
+          }
+        },
+        {
+          "name": "branch",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "side",
+            "from_center": 2.99
+          }
+        }
+      ],
+      "extra": {
+        "A1": 1.16,
+        "A3": 1.54,
+        "insertion_run": 1.62,
+        "insertion_branch": 1.45
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CPT200-200-150-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Insertion = L - A."
+    },
+    {
+      "id": "tee_221",
+      "part": "2 x 2 x 1 press tee",
+      "model": "Viega 94772",
+      "length": 4.98,
+      "width": null,
+      "height": null,
+      "diameter": null,
+      "ports": [
+        {
+          "name": "run_a",
+          "size": "2 press",
+          "type": "press",
+          "position": {
+            "end": "A",
+            "from_center": 2.49
+          }
+        },
+        {
+          "name": "run_b",
+          "size": "2 press",
+          "type": "press",
+          "position": {
+            "end": "B",
+            "from_center": 2.49
+          }
+        },
+        {
+          "name": "branch",
+          "size": "1 press",
+          "type": "press",
+          "position": {
+            "end": "side",
+            "from_center": 2.21
+          }
+        }
+      ],
+      "extra": {
+        "A1": 0.91,
+        "A3": 1.3,
+        "insertion_run": 1.58,
+        "insertion_branch": 0.91
+      },
+      "source_url": "https://res.cloudinary.com/dzhpkjoqj/TradeService/ViegaHolding_CoKG-Viega_00019_1-21_OTHER1.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Insertion = L - A."
+    },
+    {
+      "id": "ell_2",
+      "part": "2 in press elbow",
+      "model": "Bluefin CP90E200",
+      "length": 3.98,
+      "width": null,
+      "height": null,
+      "diameter": null,
+      "ports": [
+        {
+          "name": "a",
+          "size": "2 press",
+          "type": "press",
+          "position": {
+            "end": "A",
+            "from_center": 3.98
+          }
+        },
+        {
+          "name": "b",
+          "size": "2 press",
+          "type": "press",
+          "position": {
+            "end": "B",
+            "from_center": 3.98
+          }
+        }
+      ],
+      "extra": {
+        "A_center_to_stop": 2.36,
+        "L_center_to_end": 3.98,
+        "insertion": 1.62
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CP90E200-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": ""
+    },
+    {
+      "id": "cap_p2",
+      "part": "2 in press cap",
+      "model": "Bluefin CPCP200",
+      "length": 1.85,
+      "width": null,
+      "height": null,
+      "diameter": 2.45,
+      "ports": [
+        {
+          "name": "a",
+          "size": "2 press",
+          "type": "press",
+          "position": {
+            "end": "A"
+          }
+        }
+      ],
+      "extra": {
+        "A": 0.16,
+        "insertion": 1.69
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CPCP200-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": ""
+    },
+    {
+      "id": "ball_2",
+      "part": "2 in shutoff, press",
+      "model": "Watts 88005498 (LFFBV-3 Press-M2)",
+      "length": 6.0,
+      "width": null,
+      "height": 3.4375,
+      "diameter": 3.375,
+      "ports": [
+        {
+          "name": "a",
+          "size": "2 press",
+          "type": "press",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "2 press",
+          "type": "press",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "handle_length": 6.4375,
+        "insertion": 1.5625
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Watts-88005493-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Height is pipe center to handle top. Other brands differ in length."
+    },
+    {
+      "id": "adapt_2",
+      "part": "2 in press x male adapter",
+      "model": "Bluefin CPM200",
+      "length": 2.83,
+      "width": null,
+      "height": null,
+      "diameter": 2.45,
+      "ports": [
+        {
+          "name": "press",
+          "size": "2 press",
+          "type": "press",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "thread",
+          "size": "2 NPT",
+          "type": "male",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "A": 1.22,
+        "insertion": 1.61
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CPM200-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": ""
+    },
+    {
+      "id": "adapt_112",
+      "part": "1-1/2 in press x male adapter",
+      "model": "Bluefin CPM150",
+      "length": 2.63,
+      "width": null,
+      "height": null,
+      "diameter": 1.95,
+      "ports": [
+        {
+          "name": "press",
+          "size": "1-1/2 press",
+          "type": "press",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "thread",
+          "size": "1-1/2 NPT",
+          "type": "male",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "A": 1.181,
+        "insertion": 1.449
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CPM150-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": ""
+    },
+    {
+      "id": "adapt_1c",
+      "part": "1 in press x male adapter",
+      "model": "Bluefin CPM100",
+      "length": 1.96,
+      "width": null,
+      "height": null,
+      "diameter": 1.4,
+      "ports": [
+        {
+          "name": "press",
+          "size": "1 press",
+          "type": "press",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "thread",
+          "size": "1 NPT",
+          "type": "male",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "A": 0.944,
+        "insertion": 1.016
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CPM100-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": ""
+    },
+    {
+      "id": "mixing",
+      "part": "2 in master mixing valve",
+      "model": "Watts 0559128 (2 LFN170-M3)",
+      "length": 6.4375,
+      "width": 4.5,
+      "height": 9.25,
+      "diameter": 4.5,
+      "ports": [
+        {
+          "name": "hot",
+          "size": "2 NPT",
+          "type": "female",
+          "position": {
+            "end": "A",
+            "from_center": 3.21875
+          }
+        },
+        {
+          "name": "cold",
+          "size": "2 NPT",
+          "type": "female",
+          "position": {
+            "end": "B",
+            "from_center": 3.21875
+          }
+        },
+        {
+          "name": "mixed",
+          "size": "2 NPT",
+          "type": "female",
+          "position": {
+            "end": "side",
+            "from_center": 2.0625
+          }
+        }
+      ],
+      "extra": {
+        "B_inlet_to_inlet": 6.4375,
+        "D_inlet_axis_to_outlet_axis": 3.1875,
+        "F_center_to_outlet": 2.0625,
+        "G_outlet_axis_to_top": 3.875,
+        "H_outlet_axis_to_bottom": 5.375,
+        "J_body_width": 4.5
+      },
+      "source_url": "https://24hr.supply/content/ES-LFN170-M3.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter",
+        "ports[cold].size"
+      ],
+      "note": "The Watts sheet shows the cold inlet as 1-1/2 in, but the store page and your PDF say 2 in. Drawn as 2 in. Ask Watts before you buy the fittings."
+    },
+    {
+      "id": "balance",
+      "part": "1 in balancing valve",
+      "model": "Bell & Gossett Circuit Setter Plus CB-1 LF (117416LF)",
+      "length": 3.81,
+      "width": null,
+      "height": 1.65,
+      "diameter": 1.64,
+      "ports": [
+        {
+          "name": "in",
+          "size": "1 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "out",
+          "size": "1 NPT",
+          "type": "female",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "B_body_back_to_knob_top": 2.47,
+        "C_across_test_ports": 3.42
+      },
+      "source_url": "https://24hr.supply/content/a-549lfp-f.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "height",
+        "diameter"
+      ],
+      "note": "Sheet prints length as 3.91 in but 96.8 mm, which is 3.81; stores also say 3.81. Sheet gives 2.47 from body back to knob top; the split at pipe center is estimated. Two test ports stick out to one side."
+    },
+    {
+      "id": "tank_relief_1",
+      "part": "T&P relief valve, 1 in",
+      "model": "Rheem SP9012B",
+      "length": null,
+      "width": null,
+      "height": 9.25,
+      "diameter": 2.0,
+      "ports": [
+        {
+          "name": "inlet",
+          "size": "1 NPT",
+          "type": "male",
+          "position": {
+            "from_center": 2.09375
+          }
+        },
+        {
+          "name": "outlet",
+          "size": "1 NPT",
+          "type": "female",
+          "position": {
+            "from_center": 1.5625
+          }
+        }
+      ],
+      "extra": {
+        "A": 1.5625,
+        "B": 4.53125,
+        "C": 4.71875,
+        "D_probe": 2.625,
+        "probe_diameter": 0.4
+      },
+      "source_url": "https://res.cloudinary.com/dzhpkjoqj/TradeService/PalomaCoLtd-RheemManufacturingCo_00716_457_CAT.pdf",
+      "status": "estimated",
+      "estimated_fields": [
+        "diameter",
+        "ports.inlet.position.from_center",
+        "ports.outlet.position.from_center",
+        "extra.A",
+        "extra.B",
+        "extra.C",
+        "extra.probe_diameter"
+      ],
+      "note": "Rheem gives only overall 9-1/4, body 6-5/8, sensor 2-5/8, and 1 NPT both ends. Port distances are borrowed from the Cash Acme FVMX-3C 1 in. B and C are then worked out to add up to 9-1/4."
+    },
+    {
+      "id": "expansion_20",
+      "part": "Expansion tank, 20 gal",
+      "model": "Amtrol Therm-X-Trol ST-42V",
+      "length": null,
+      "width": null,
+      "height": 32.0,
+      "diameter": 15.0,
+      "ports": [
+        {
+          "name": "inlet",
+          "size": "3/4 NPT",
+          "type": "female",
+          "position": {
+            "end": "bottom"
+          }
+        }
+      ],
+      "extra": {
+        "neck_length": 0,
+        "acceptance_gal": 11.4,
+        "stand": true
+      },
+      "source_url": "https://www.amtrol.com/wp-content/uploads/2024/04/MC4400_04_24_Submittal_Data_Book.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "extra.neck_length"
+      ],
+      "note": "This tank stands on the floor. Its connection is 3/4 in female, inside the base, so it cannot screw onto the pipe as the PDF says."
+    },
+    {
+      "id": "pan",
+      "part": "Round drain pan, 32 in",
+      "model": "Oatey 34191 (aluminum)",
+      "length": null,
+      "width": null,
+      "height": 2.5,
+      "diameter": 33.0,
+      "ports": [],
+      "extra": {
+        "inside_diameter": 32.0
+      },
+      "source_url": "https://res.cloudinary.com/consolidated-supply/resource/raw/oatey_34173_specification_sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "32 inside, 33 outside. Depth is given as at least 2-1/2."
+    }
+  ]
+}
