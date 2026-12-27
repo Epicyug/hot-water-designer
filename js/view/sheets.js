@@ -5,9 +5,8 @@ import { planShort } from '../plan/config.js';
 import { listNotes } from '../parts/notes.js';
 import { partsCsv } from '../parts/csv.js';
 import { roundTotal } from '../parts/pricing.js';
+import { fileName } from '../pdf/file-name.js';
 import { el, link, download, dollars } from './dom.js';
-
-const fileName = (plan, ending) => `hot-water-${plan.heaters}-heaters-${plan.tanks}-tanks${ending}`;
 
 function sheet(svg, name) {
   const holder = el('figure', { className: 'sheet' });
@@ -17,10 +16,31 @@ function sheet(svg, name) {
   return holder;
 }
 
-export function showDiagram(root, plan) {
-  const pages = systemDiagram(plan);
+export function showDiagram(root, plan, rows) {
+  const pages = systemDiagram(plan, rows);
   root.querySelector('.pages').replaceChildren(sheet(pages, 'System diagram'), sheet(fittingsPage(plan), 'Every fitting, in order'));
   root.querySelector('[data-save]').onclick = () => download(fileName(plan, '.svg'), 'image/svg+xml', pages);
+}
+
+/** Saves a PDF. The button waits while it is made, and says so when it fails. job() is asked at the click and gives {name, make}. */
+export function savesPdf(button, job, showProblem) {
+  const words = button.textContent;
+  button.addEventListener('click', async () => {
+    const { name, make } = job();
+    button.disabled = true;
+    button.textContent = 'Making the PDF…';
+    try {
+      await new Promise((done) => { setTimeout(done, 30); }); // lets the button show its new words first
+      download(name, 'application/pdf', await make());
+      showProblem('');
+    } catch (error) {
+      console.error(error);
+      showProblem(`The PDF could not be made. Reload the page and try again.\n${error.message}`);
+    } finally {
+      button.disabled = false;
+      button.textContent = words;
+    }
+  });
 }
 
 const cell = (tag, text, className = '') => el(tag, { textContent: text, className });

@@ -18,6 +18,9 @@
 <header id="bar">
   <h1>Hot water system designer</h1>
   <div id="chooser" role="group" aria-label="Choose your system">
+    <div id="layouts" role="group" aria-label="How the heaters and tanks work">
+      <button data-layout="shared" aria-pressed="true">Shared</button><button data-layout="combo" aria-pressed="false">Individual Combo</button>
+    </div>
     <div class="count" data-count="heaters" role="group" aria-label="Water heaters">
       <span>Heaters</span>
       <button data-step="-1" aria-label="One heater less">−</button><output aria-live="polite">2</output><button data-step="1" aria-label="One heater more">+</button>
@@ -53,7 +56,7 @@
   </section>
 
   <section id="diagram" class="paper" role="tabpanel" aria-labelledby="tab-diagram" hidden>
-    <div class="actions"><button data-zoom>Zoom in</button><button data-save>Save picture</button><button data-print>Print or save as PDF</button></div>
+    <div class="actions"><button data-zoom>Zoom in</button><button data-save>Save picture</button><button data-save-one>Save this size as PDF</button><button data-save-all>Save all sizes as one PDF</button><button data-print>Print or save as PDF</button></div>
     <div class="pages" tabindex="0"></div>
   </section>
 

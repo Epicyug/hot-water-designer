@@ -1,11 +1,13 @@
 // Starts the program: reads the data files, listens to the chooser and keeps the three tabs in step.
-import { makePlan, LIMITS, planShort } from '../plan/config.js';
+import { isCombo, limitsFor, makePlan, planShort } from '../plan/config.js';
 import { buildSystem } from '../model/system.js';
 import { partsList } from '../parts/quantities.js';
 import { checkParts, checkPrices } from '../parts/check.js';
 import { withPrices } from '../parts/pricing.js';
+import { allSizesPdf, oneSizePdf } from '../pdf/all-sizes.js';
+import { ALL_SIZES_NAME, fileName } from '../pdf/file-name.js';
 import { createModelView } from './model-view.js';
-import { showDiagram, showList } from './sheets.js';
+import { savesPdf, showDiagram, showList } from './sheets.js';
 
 const $ = (sel) => document.querySelector(sel);
 const WAIT_MS = 180; // several quick clicks on + become one rebuild
@@ -29,9 +31,9 @@ async function readPrices() {
 
 const fromAddress = () => {
   const q = new URLSearchParams(location.search);
-  return { plan: makePlan({ heaters: q.get('heaters'), tanks: q.get('tanks') }), tab: TABS.includes(q.get('tab')) ? q.get('tab') : 'model' };
+  return { plan: makePlan({ heaters: q.get('heaters'), tanks: q.get('tanks'), layout: q.get('layout') }), tab: TABS.includes(q.get('tab')) ? q.get('tab') : 'model' };
 };
-const toAddress = (plan, tab) => history.replaceState(null, '', `?heaters=${plan.heaters}&tanks=${plan.tanks}${tab === 'model' ? '' : `&tab=${tab}`}`);
+const toAddress = (plan, tab) => history.replaceState(null, '', `?heaters=${plan.heaters}&tanks=${plan.tanks}${isCombo(plan) ? '&layout=combo' : ''}${tab === 'model' ? '' : `&tab=${tab}`}`);
 
 function showMessage(text, isError = false) {
   const box = $('#message');
@@ -40,22 +42,22 @@ function showMessage(text, isError = false) {
   box.textContent = text;
 }
 
-function pumpText({ pumps, running, spare }) {
-  return spare ? `${pumps} pumps: ${running} ${running === 1 ? 'runs' : 'run'}, 1 spare` : '1 pump, no spare';
-}
+const pumpText = ({ pumps, layout }) => (layout === 'combo' ? 'Every heater has its own tank and pump' : pumps === 1 ? '1 pump' : `${pumps} pumps, one for every 2 heaters`);
 
 function start({ dimensions, layout, partsData, prices }) {
   let { plan, tab } = fromAddress();
   let view = null;
   let timer = 0;
+  let lastShared = null; // comes back when the person returns from Individual Combo
 
   function drawChooser() {
-    Object.entries(LIMITS).forEach(([key, { min, max }]) => {
+    Object.entries(limitsFor(plan)).forEach(([key, { min, max }]) => {
       const group = $(`[data-count="${key}"]`);
       group.querySelector('output').textContent = plan[key];
       group.querySelector('[data-step="-1"]').disabled = plan[key] <= min;
       group.querySelector('[data-step="1"]').disabled = plan[key] >= max;
     });
+    document.querySelectorAll('[data-layout]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.layout === plan.layout));
     $('#pumps').textContent = pumpText(plan);
     document.title = `Hot water system: ${planShort(plan)}`;
   }
@@ -87,7 +89,7 @@ function start({ dimensions, layout, partsData, prices }) {
     try {
       const plain = partsList(plan, partsData);
       const list = prices ? { ...withPrices(plain, prices), notes: prices.notes } : { rows: plain, total: null, notes: null };
-      showDiagram($('#diagram'), plan);
+      showDiagram($('#diagram'), plan, plain);
       showList($('#list'), plan, list);
       showMessage('');
       show3D(list.rows);
@@ -107,8 +109,15 @@ function start({ dimensions, layout, partsData, prices }) {
 
   document.querySelectorAll('[data-count] [data-step]').forEach((b) => b.addEventListener('click', () => {
     const key = b.closest('[data-count]').dataset.count;
-    change({ ...plan, [key]: plan[key] + Number(b.dataset.step) });
+    const n = plan[key] + Number(b.dataset.step);
+    change(isCombo(plan) ? { ...plan, heaters: n, tanks: n } : { ...plan, [key]: n }); // a combo has as many tanks as heaters
     if (b.disabled) b.parentElement.querySelector('[data-step]:enabled').focus(); // at the limit, keep the keyboard in this counter
+  }));
+  document.querySelectorAll('[data-layout]').forEach((b) => b.addEventListener('click', () => {
+    const { layout } = b.dataset;
+    if (layout === plan.layout) return;
+    if (!isCombo(plan)) lastShared = plan;
+    change(layout === 'shared' && lastShared ? lastShared : { ...plan, layout });
   }));
   document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => openTab(b.dataset.tab)));
   $('#tabs').addEventListener('keydown', (e) => {
@@ -121,6 +130,12 @@ function start({ dimensions, layout, partsData, prices }) {
   $('[data-zoom]').addEventListener('click', (e) => {
     e.currentTarget.textContent = $('#diagram').classList.toggle('large') ? 'Fit width' : 'Zoom in';
   });
+  const pdfProblem = (text) => showMessage(text, Boolean(text));
+  savesPdf($('[data-save-one]'), () => {
+    const chosen = plan; // the size at the click, even if the person changes it while the PDF is made
+    return { name: fileName(chosen, '.pdf'), make: () => oneSizePdf(chosen, partsData, prices) };
+  }, pdfProblem);
+  savesPdf($('[data-save-all]'), () => ({ name: ALL_SIZES_NAME, make: () => allSizesPdf(partsData, prices) }), pdfProblem);
   drawChooser();
   openTab(tab);
   build();

@@ -1,36 +1,58 @@
 // Builds the whole system for a plan: any number of heaters and tanks inside the limits.
 // World axes: x = right, y = up, z = toward the viewer. The first tank stands at the origin,
-// more tanks go to the right. The pumps are to its left, then the heaters.
+// standing.js says where the other tanks and the pairs of heaters go. Each pair has its pump below.
 import { scale, sub } from './vec.js';
 import { createContext } from './context.js';
 import { createAssembly } from './assembly.js';
 import { placeTank } from './tank-lines.js';
-import { placeHeaterUnit, heaterPort } from './heater-lines.js';
-import { placePumps, joinHeaters } from './pump-lines.js';
+import { heaterPort } from './heater-lines.js';
+import { heatedDirect, placeGroup, pumpLine, pumpStart } from './pump-lines.js';
 import { cappedEnd, joinTees } from './mains.js';
-import { heatedMain, mixingLines, cityLine, expansionLine, recircLine } from './shared-lines.js';
+import { coldRuns, heatedRuns } from './loop-mains.js';
+import { coldFeed } from './cold-feed.js';
+import { sharedPlaces } from './standing.js';
+import { mixingLines, cityLine, expansionLine, recircLine } from './shared-lines.js';
 import { heaterPower, linkCable, controls } from './supports.js';
+import { heaterMain } from './main-parts.js';
 import { flowPaths, stubLabels } from './flows.js';
 import { bounds } from './solids.js';
-import { PIPE, UP } from './steps.js';
+import { BACK, DOWN, PIPE } from './steps.js';
+import { comboSystem } from './combo.js';
+import { HEATERS_PER_PUMP, isCombo } from '../plan/config.js';
 
-const range = (n) => Array.from({ length: n }, (_, i) => i);
 const teeOf = (chain) => chain.parts.at(-1);
 
-function tankMains(asm, tanks) {
-  [['fromTank', PIPE.cold, 'From tanks'], ['heated', PIPE.hot, 'Heated water to tanks'], ['cold', PIPE.cold, 'Cold in main'], ['hot', PIPE.hot, 'Hot out main']].forEach(([key, mat, line]) => {
+/** The hot and cold mains to the building. With two or more tanks the cold one is fed from the far end, so its capped end is at the first tank. */
+function houseMains(asm, tanks) {
+  [['cold', PIPE.cold, 'Cold in main', tanks.length > 1], ['hot', PIPE.hot, 'Hot out main', false]].forEach(([key, mat, line, cappedAtFirst]) => {
     const tees = tanks.map((t) => teeOf(t[key]));
     joinTees(asm, tees, mat, { line });
-    cappedEnd(asm, tees.at(-1).ports.run_b, mat, { line }, UP);
+    cappedEnd(asm, cappedAtFirst ? tees[0].ports.run_a : tees.at(-1).ports.run_b, mat, { line });
   });
 }
 
-function heaterMains(asm, heaters) {
-  [['cold', PIPE.cold, 'Tank water to heaters'], ['hot', PIPE.hot, 'Heated water to tanks']].forEach(([key, mat, line]) => {
-    const tees = heaters.map((h) => h[key].last);
-    joinTees(asm, tees, mat, { line });
-    cappedEnd(asm, tees[0].ports.run_a, mat, { line }, UP);
+/** Heaters and pumps, group by group. `starts` are the corners where each pump line begins. */
+function placeGroups(asm, plan, middles, starts) {
+  return plan.groups.map((size, i) => {
+    const meta = { unit: `Pump ${i + 1}` };
+    const pump = pumpLine(asm, starts[i].ports.b, meta);
+    const hotTurn = plan.direct ? DOWN : BACK; // straight down to the tank line, or back into the main
+    return { ...placeGroup(asm, { size, hotTurn, first: i * HEATERS_PER_PUMP, middle: middles[i], depth: starts[i].frame.o[2], pump, meta }), pump, start: starts[i] };
   });
+}
+
+/** One pump and one tank: 1 in pipe all the way, exactly like the boiler PDF. */
+function directLoop(asm, plan, tank, middles) {
+  const groups = placeGroups(asm, plan, middles, [teeOf(tank.fromTank)]);
+  return { groups, heated: heatedDirect(asm, groups[0].hotMiddle, teeOf(tank.heated)) };
+}
+
+/** More pumps or tanks: one loop of main pipe joins them, with capped ends for adding more. */
+function mainsLoop(asm, plan, tanks, middles) {
+  const main = heaterMain(plan);
+  const cold = coldRuns(asm, tanks, middles, main);
+  const groups = placeGroups(asm, plan, middles, cold.pumpTees.map((tee, i) => pumpStart(asm, tee, { unit: `Pump ${i + 1}`, line: 'Pump line' })));
+  return { groups, cold, hot: heatedRuns(asm, tanks, groups, main) };
 }
 
 /** Everything moves away from the middle by the same share, so parts keep their places as they spread. */
@@ -48,34 +70,40 @@ function assertPlaced(instances) {
   if (lost.length) throw new Error(`These parts could not be placed, a size is missing in dimensions.json: ${lost.map((i) => i.id).join(', ')}`);
 }
 
-export function buildSystem(dims, layout, plan) {
-  const ctx = createContext(dims, layout);
-  const asm = createAssembly(ctx);
+/** Shared: the heaters work together on all the tanks. */
+function sharedSystem(asm, plan) {
+  const { ctx } = asm;
+  const { layout } = ctx;
   const spreadOfPorts = heaterPort(ctx, 'hot_out').from_back - heaterPort(ctx, 'cold_in').from_back;
-  const tanks = range(plan.tanks).map((i) => placeTank(asm, i, spreadOfPorts));
-  tankMains(asm, tanks);
-  const pumps = placePumps(asm, plan, teeOf(tanks[0].fromTank));
-  const nearest = pumps.outTees[0].frame.o[0] - layout.heaters.gap_to_pumps;
-  const depth = pumps.corner.frame.o[2];
-  const heaters = range(plan.heaters).map((i) => placeHeaterUnit(asm, i, nearest - (plan.heaters - 1 - i) * layout.heaters.spacing, depth));
-  heaterMains(asm, heaters);
-  const joint = joinHeaters(asm, pumps.outTees, heaters.at(-1).cold.last);
-  const heated = heatedMain(asm, heaters.at(-1).hot.last, teeOf(tanks[0].heated));
-  const mix = mixingLines(asm, teeOf(tanks[0].hot), teeOf(tanks[0].cold));
+  const at = sharedPlaces(plan, layout);
+  const tanks = at.tanks.map((x, i) => placeTank(asm, i, x, plan.direct ? spreadOfPorts : 0, plan));
+  houseMains(asm, tanks);
+  const loop = plan.direct ? directLoop(asm, plan, tanks[0], at.middles) : mainsLoop(asm, plan, tanks, at.middles);
+  const heaters = loop.groups.flatMap((g) => g.units);
+  const many = plan.tanks > 1;
+  const mix = mixingLines(asm, teeOf(tanks[0].hot), teeOf(tanks[0].cold), many);
+  const feed = many ? coldFeed(asm, mix.cityTee, teeOf(tanks.at(-1).cold)) : [];
   const city = cityLine(asm, mix.cityTee);
   const find = (id) => city.parts.find((p) => p.partId === id);
   const expansion = expansionLine(asm, find('tee_exp'));
   const back = recircLine(asm, find('tee_112'));
   heaters.forEach((h) => heaterPower(asm, h.heater));
   heaters.slice(1).forEach((h, i) => linkCable(asm, heaters[i].heater, h.heater));
-  controls(asm, plan, pumps.pumps.map((p) => p.parts.find((q) => q.partId === 'pump')), tanks[0].well, back.parts.find((p) => p.partId === 'recirc_pump'));
-  assertPlaced(asm.instances);
-  const lines = { tanks, heaters, pumps, joint, heated, mix, city, back };
+  controls(asm, plan, loop.groups.map((g) => g.pump.parts.find((q) => q.partId === 'pump')), tanks[0].well, back.parts.find((p) => p.partId === 'recirc_pump'));
+  const lines = { tanks, heaters, loop, mix, feed, city, back };
   const openByDesign = [
     { inst: expansion.chain.last.id, port: 'b' }, { inst: expansion.tank.id, port: 'inlet' },
     ...tanks.map((t) => ({ inst: t.relief.ids.at(-1), port: 'b' })),
     ...heaters.map((h) => ({ inst: h.relief.ids.at(-1), port: 'b' })),
     ...heaters.map((h) => ({ inst: asm.instances.find((i) => i.partId === 'pvc_adapt' && i.unit === h.heater.unit).id, port: 'slip' })),
   ];
-  return { ctx, plan, instances: spread(asm), joints: asm.joints, chains: asm.chains, openByDesign, flows: flowPaths(plan, lines), stubs: stubLabels(lines) };
+  return { openByDesign, flows: flowPaths(lines), stubs: stubLabels(lines) };
+}
+
+export function buildSystem(dims, layout, plan) {
+  const ctx = createContext(dims, layout);
+  const asm = createAssembly(ctx);
+  const made = (isCombo(plan) ? comboSystem : sharedSystem)(asm, plan);
+  assertPlaced(asm.instances);
+  return { ctx, plan, instances: spread(asm), joints: asm.joints, chains: asm.chains, ...made };
 }

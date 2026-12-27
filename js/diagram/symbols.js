@@ -1,58 +1,44 @@
-// The repeated symbols of the two drawings: tees, brass, valves, caps, numbers, pills, boxes, arrows.
-import { COLOR, boldWidth, boldText, centered, circle, line, middle, part, polygon, rect } from './svg.js';
+// The pictures of page 2 by name, and its number circles and pills. The pictures themselves are in fittings/.
+import { el, part } from './svg.js';
+import { pill as smallPill, pillWidth as smallPillWidth, tag } from './detail/shapes.js';
+import * as E from './fittings/equipment.js';
+import * as J from './fittings/joints.js';
+import { RADIUS, upsideDown } from './fittings/metal.js';
+import * as V from './fittings/valves.js';
 
-const FITTING = { stroke: COLOR.fittingEdge, w: 0.9 };
-
-export const brass = (cx, cy, width, height) => centered(cx, cy, width, height, { ...FITTING, fill: COLOR.brass });
-export const copper = (cx, cy, width, height = width) => centered(cx, cy, width, height, { ...FITTING, fill: COLOR.copper });
-export const tee41 = (cx, cy) => part('tee41', copper(cx, cy, 20, 18));
-export const tee42 = (cx, cy) => part('tee42', copper(cx, cy, 16));
-
-const VALVE = { fill: COLOR.white, stroke: COLOR.black, w: 1.4 };
-/** Bow-tie valve on a pipe that runs left to right. */
-export const valveAcross = (cx, cy, halfW = 8, halfH = 8) =>
-  polygon([[cx - halfW, cy - halfH], [cx - halfW, cy + halfH], [cx + halfW, cy - halfH], [cx + halfW, cy + halfH]], VALVE);
-/** Bow-tie valve on a pipe that runs up and down. */
-export const valveUpright = (cx, cy, halfW = 8, halfH = 9) =>
-  polygon([[cx - halfW, cy - halfH], [cx + halfW, cy - halfH], [cx - halfW, cy + halfH], [cx + halfW, cy + halfH]], VALVE);
-
-const blackBar = (cx, cy, width, height) => centered(cx, cy, width, height, { fill: COLOR.cap, w: 1.2 });
-/** Capped end 14: a shutoff and a black bar. side is -1 when the pipe ends on the left, 1 on the right. */
-export const cap14 = (x, y, side) => part('cap14', valveAcross(x, y, 9), blackBar(x + side * 14, y, 8, 18));
-export const headerCap = (cx, cy) => part('cap52', blackBar(cx, cy, 18, 8));
-
-const TURN = { right: [1, 0], left: [-1, 0], up: [0, -1], down: [0, 1] };
-/** Solid arrow head. (x, y) is the tip. */
-export function arrow(x, y, direction, { fill, length = 18, half = 9 }) {
-  const [dx, dy] = TURN[direction];
-  const [bx, by] = [x - dx * length, y - dy * length];
-  return polygon([[x, y], [bx + dy * half, by + dx * half], [bx - dy * half, by - dx * half]], { fill });
-}
+/** Page 2 has more units to the inch than page 1, so the circles are drawn this much bigger. */
+const SCALE = 1.4;
+const PILL_TEXT = 11.8;
 
 /** Black circle with a white part number. */
-export const badge = (cx, cy, value, r = 10) =>
-  part('badge', circle(cx, cy, r, { fill: COLOR.black, stroke: null }), middle(cx, cy + 4.2, value, { size: 12, bold: true, fill: COLOR.white }));
+export const badge = (x, y, value) => el('g', { transform: `translate(${x} ${y}) scale(${SCALE})` }, tag(0, 0, value));
+export const pill = (x, y, value) => smallPill(x, y, value, PILL_TEXT);
+export const pillWidth = (value) => smallPillWidth(value, PILL_TEXT);
 
-const PILL_PAD = 12;
-export const pillWidth = (value) => boldWidth(value, 12) + PILL_PAD;
-export const pill = (cx, cy, value) =>
-  part('pill', centered(cx, cy, pillWidth(value), 18, { stroke: COLOR.edge, w: 1.2, r: 9 }), middle(cx, cy + 4.2, value, { size: 12, bold: true, fill: COLOR.pillText }));
-
-/** White rounded box with bold text in the middle. */
-export const labelBox = (cx, cy, width, height, value, { size = 12, w = 1.4, r = 3 } = {}) =>
-  [centered(cx, cy, width, height, { w, r }), middle(cx, cy + size * 0.36, value, { size, bold: true })];
-
-/** Steel flex line: ribs with a collar at each end. */
-export function flexLine(cx, top, height) {
-  const ribs = Array.from({ length: Math.ceil(height / 5) - 1 }, (_, i) => top + 5 * (i + 1));
-  const collar = (y) => rect(cx - 9, y, 18, 8, { fill: COLOR.steel, stroke: COLOR.edge, w: 0.9 });
-  return part('flex23', rect(cx - 7, top, 14, height, { fill: COLOR.flex, stroke: COLOR.edge, w: 0.9 }),
-    ribs.map((y) => line([[cx - 7, y], [cx + 7, y]], COLOR.rib, 0.7)), collar(top), collar(top + height - 8));
-}
-
-export const pumpWheel = (cx, cy, r, direction, fill) => {
-  const [dx, dy] = TURN[direction];
-  return [circle(cx, cy, r), arrow(cx + dx * 8, cy + dy * 8, direction, { fill, length: 16, half: 8 })];
+const male = (r) => J.maleAdapter(r);
+const reducing = (r) => J.maleAdapter(r, small);
+/** The recirculating line meets the 1-1/2 in city pipe. Everything else meets a 2 in or bigger main. */
+const intoMain = (r, options) => J.intoTee(r, { ...options, main: r === small ? city : main });
+const flipped = (draw) => (...values) => upsideDown(draw(...values));
+const [small, city, main] = [RADIUS['3/4'], RADIUS['1-1/2'], RADIUS[2]];
+/** Each one: (half the width of the pipe, {color, last}) -> SVG around 0,0. up and down say where the press end, the small end, the flange or the branch points. */
+const PICTURES = {
+  pipe: J.tube, nipple: J.nipple, 'coupling-up': J.coupling, 'coupling-down': flipped(J.coupling), 'union-up': J.union,
+  'press-up': male, 'press-down': flipped(male), 'reduce-up': reducing, 'reduce-down': flipped(reducing),
+  'female-up': J.femaleAdapter, 'female-down': flipped(J.femaleAdapter), elbow: J.elbow,
+  tee: J.sideTee, 'tee-small': (r, o) => J.sideTee(r, { ...o, branch: small }), 'tee-thread': (r, o) => J.threadTee(r, { ...o, branch: small }),
+  'tee-up': J.intoTee, 'tee-down': flipped(J.intoTee), 'main-up': intoMain, 'main-down': flipped(intoMain),
+  'thread-down': flipped((r, o) => J.intoThreadTee(r, { ...o, main: city })),
+  valve: V.pressValve, 'valve-thread': V.threadValve, 'iv-cold': V.coldIsolation, 'iv-hot': V.hotIsolation, 'iv-cold-down': flipped(V.coldIsolation),
+  'flange-down': V.flangeValve, 'flange-up': flipped(V.flangeValve), 'drain-down': V.drainFlangeValve, 'check-swing': V.swingCheck, 'check-spring': V.springCheck, capped: V.cappedEnd,
+  pump: E.circulator, 'pump-small': E.smallCirculator, relief: E.reliefValve, flex: E.flexHose, vessel: E.vessel,
+  tank: E.tankPort, 'tank-down': flipped(E.tankPort), heater: E.heaterPort, 'heater-down': flipped(E.heaterPort), out: E.wayOut,
 };
+export const KINDS = Object.freeze(Object.keys(PICTURES));
 
-export const heading = (x, y, value, fill) => boldText(x, y, value, { size: 13, fill });
+/** (x, y) is the middle of the row, on the pipe. size: of the pipe, in inches. scale: 1 in a line, smaller in a list. */
+export function picture(kind, x, y, { size, color, last = false, scale = 1 }) {
+  const draw = PICTURES[kind];
+  if (!draw) throw new Error(`Page 2 has no picture called "${kind}"`);
+  return el('g', { transform: `translate(${x} ${y}) scale(${scale})` }, part(kind, draw(RADIUS[size], { color, last })));
+}

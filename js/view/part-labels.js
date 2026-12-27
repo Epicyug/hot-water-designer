@@ -3,21 +3,24 @@ import * as THREE from 'three';
 
 // Names follow the PDFs.
 const SHORT = {
-  tank: 'Storage tank', heater: 'Rinnai CX199IN', pump: 'PL-36B pump', recirc_pump: 'Recirculating pump', pump_flange: '1 in flange shutoff',
+  tank: 'Storage tank', heater: 'Rinnai CX199IN', pump: 'Bronze pump', recirc_pump: 'Recirculating pump', pump_flange: '1 in flange shutoff',
   flange_34: '3/4 flange shutoff', flange_drain: '3/4 flange shutoff, drain', isolation_cold: 'IV shutoff, IN', isolation_hot: 'IV shutoff, OUT',
-  heater_relief: 'IV relief valve', flex: 'Flex line 1 in', expansion_20: 'Expansion tank', control: 'Aquastat', well: 'Aquastat well',
-  tank_relief_1: 'Relief valve 1 in', drain: 'Tank drain valve', ball_1: '1 in shutoff', ball_34: '3/4 shutoff', ball_112: '1-1/2 shutoff', ball_2: 'Capped end, 2 in',
+  heater_relief: 'IV relief valve', flex: 'Flex line 3/4', expansion_20: 'Expansion tank', control: 'Aquastat', well: 'Aquastat well',
+  tank_relief_1: 'Relief valve 1 in', drain: 'Tank drain valve', ball_1p: '1 in shutoff', ball_34: '3/4 shutoff', ball_112: '1-1/2 shutoff', ball_2: 'Capped end, 2 in',
   check_1: '1 in check valve', check_112: '1-1/2 check valve', check_34: '3/4 check valve', union: 'Dielectric union', nip_2x4: 'Nipple 2 x 4',
-  nip_112x3: 'Nipple 1-1/2 x 3', nip_1x3: 'Nipple 1 x 3', nip_1x2: 'Nipple 1 x 2', nip_34x2: 'Nipple 3/4 x 2', coup_2x112: 'Coupling 2 x 1-1/2',
-  coup_1x34: 'Coupling 1 x 3/4', cap_2: 'Brass cap 2 in', cap_p2: 'Cap 2 in', adapt_1c: 'Press adapter 1 in', adapt_112: 'Press adapter 1-1/2', adapt_2: 'Adapter 2 in',
+  nip_112x3: 'Nipple 1-1/2 x 3', nip_34x2: 'Nipple 3/4 x 2', coup_2x112: 'Coupling 2 x 1-1/2',
+  coup_2x1: 'Coupling 2 x 1', cap_2: 'Brass cap 2 in', cap_p2: 'Cap 2 in', adapt_1c: 'Press adapter 1 in', adapt_1x34: 'Adapter 1 x 3/4', tee_1: 'Tee 1 in', adapt_112: 'Press adapter 1-1/2', adapt_2: 'Adapter 2 in',
   adapt_m34: 'Press adapter 3/4', ell_1: 'Elbow 1 in', ell_112: 'Elbow 1-1/2', ell_34: 'Elbow 3/4', ell_2: 'Elbow 2 in', tee_112: 'Tee 1-1/2 x 3/4', tee_exp: 'Tee, thread branch',
-  tee_221_5: 'Tee 2 x 2 x 1-1/2', tee_221: 'Tee 2 x 2 x 1', mixing: 'Mixing valve', balance: 'Balancing valve', pan: 'Drain pan',
+  tee_221_5: 'Tee 2 x 2 x 1-1/2', tee_221: 'Tee 2 x 2 x 1', mixing: 'Mixing valve', pan: 'Drain pan',
   cu_34: 'Copper 3/4', cu_1: 'Copper 1 in', cu_112: 'Copper 1-1/2', cu_2: 'Copper 2 in',
   gas_valve: 'Gas shutoff', gas_tee: 'Gas tee', gas_cap: 'Gas cap', gas_nipple: 'Gas nipple', outlet: '120V', pvc_adapt: 'PVC adapter', pvc_2: 'PVC 2 in',
+  adapt_f2: 'Press adapter 2 in', ball_2t: '2 in shutoff', tee_222: 'Tee 2 x 2 x 2', tee_15: 'Tee 1-1/2',
+  cu_212: 'Copper 2-1/2', ell_212: 'Elbow 2-1/2', ball_212: 'Capped end, 2-1/2 in', cap_p212: 'Cap 2-1/2 in', tee_212_1: 'Tee 2-1/2 x 2-1/2 x 1', tee_212_112: 'Tee 2-1/2 x 2-1/2 x 1-1/2', tee_212_2: 'Tee 2-1/2 x 2-1/2 x 2',
+  cu_3: 'Copper 3 in', ell_3: 'Elbow 3 in', ball_3: 'Capped end, 3 in', cap_p3: 'Cap 3 in', tee_3_1: 'Tee 3 x 3 x 1', tee_3_112: 'Tee 3 x 3 x 1-1/2', tee_3_2: 'Tee 3 x 3 x 2',
 };
 const BIG = new Set(['tank', 'heater', 'pump', 'recirc_pump', 'expansion_20', 'control', 'mixing']);
-const MIDDLE = new Set(['flex', 'pump_flange', 'flange_34', 'flange_drain', 'isolation_cold', 'isolation_hot', 'heater_relief', 'tank_relief_1', 'ball_1', 'ball_34', 'ball_112', 'ball_2', 'gas_valve',
-  'union', 'outlet', 'well', 'drain', 'cap_2', 'coup_1x34', 'balance']);
+const MIDDLE = new Set(['flex', 'pump_flange', 'flange_34', 'flange_drain', 'isolation_cold', 'isolation_hot', 'heater_relief', 'tank_relief_1', 'ball_1p', 'ball_34', 'ball_112', 'ball_2', 'ball_2t', 'ball_212', 'ball_3', 'gas_valve',
+  'union', 'outlet', 'well', 'drain', 'cap_2', 'tee_1']);
 const PRIORITY = { stub: 100, check: 90, big: 80, middle: 60, small: 30 };
 
 export const shortName = (id) => SHORT[id] ?? id;

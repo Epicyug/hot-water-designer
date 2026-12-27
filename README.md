@@ -1,6 +1,11 @@
 # Hot water system designer
 
-Choose 1 to 6 tankless heaters and 1 to 4 storage tanks. The page makes a 3D model, a pipe diagram and a parts list to match.
+Choose a layout, then how many tankless heaters and storage tanks:
+
+- **Shared:** 1 to 8 heaters and 1 to 4 tanks on the same main pipes.
+- **Individual Combo:** every heater has its own tank and pump, 1 + 1 to 4 + 4.
+
+The page makes a 3D model, a pipe diagram and a parts list to match, and saves one size or all 36 sizes as a PDF.
 
 **Open it:** https://epicyug.github.io/hot-water-designer/
 

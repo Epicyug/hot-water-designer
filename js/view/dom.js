@@ -6,8 +6,9 @@ export const el = (tag, props = {}, ...kids) => {
 };
 export const link = (url, text) => (/^https:\/\//.test(url ?? '') ? el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', textContent: text }) : null);
 
-export function download(name, type, text) {
-  const url = URL.createObjectURL(new Blob([text], { type }));
+/** content: text or a Blob. */
+export function download(name, type, content) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
   el('a', { href: url, download: name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

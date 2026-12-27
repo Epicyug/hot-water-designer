@@ -9,7 +9,7 @@ export const BACK = [0, 0, -1];
 /** Paint for the pipes, by what flows in them. Fittings keep their real metal. */
 export const PIPE = { hot: 'pipeHot', cold: 'pipeCold', gas: 'pipeGas', condensate: 'pipeCondensate', relief: 'pipeRelief' };
 
-export const SIZE = { cu_34: '3/4', cu_1: '1', cu_112: '1-1/2', cu_2: '2' };
+export const SIZE = { cu_34: '3/4', cu_1: '1', cu_112: '1-1/2', cu_2: '2', cu_212: '2-1/2', cu_3: '3' };
 
 /** A piece of copper with a set amount showing between its two fittings. */
 export const pipeStep = (part, exposed, mat) => ({ part, exposed, opts: { size: SIZE[part], mat } });

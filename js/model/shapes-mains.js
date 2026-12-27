@@ -1,4 +1,4 @@
-// Shapes used only by the bigger systems: mixing valve, balancing valve, 2 in cap,
+// Shapes used only by the bigger systems: mixing valve, 2 in cap,
 // floor-standing expansion tank and drain pan.
 import { turned, rod, bar, hex, box } from './prims.js';
 import { nominal, kindOf } from './sizes.js';
@@ -35,22 +35,6 @@ export function mixingValve(part) {
     ],
     ports: { hot: port(part, 'hot', [-h, 0, 0], NX), cold: port(part, 'cold', [h, 0, 0], PX), mixed: port(part, 'mixed', [0, up, -out], NZ) },
     path: [[-h, 0, 0], [0, 0, 0], [0, up, 0], [0, up, -out]],
-  };
-}
-
-/** Knob on +y. */
-export function balancingValve(part) {
-  const L = part.length;
-  const R = part.diameter / 2;
-  return {
-    prims: [
-      hex('brass', [0, 0, 0], PX, L * 0.24, R * 1.9),
-      turned('brass', [[L * 0.24, R * 0.85], [L * 0.36, R], [L * 0.64, R], [L * 0.76, R * 0.85]]),
-      hex('brass', [L * 0.76, 0, 0], PX, L * 0.24, R * 1.9),
-      bar('leverBlack', [L / 2, R * 0.7, 0], PY, part.height - R * 0.7, 0.62),
-    ],
-    ports: { in: port(part, 'in', [0, 0, 0], NX), out: port(part, 'out', [L, 0, 0], PX) },
-    path: [[0, 0, 0], [L, 0, 0]],
   };
 }
 
@@ -104,3 +88,17 @@ export const controlBox = ([W, H, D], [x, y, z]) => [
   box('leverRed', [x - W * 0.16, y + H * 0.62, z + D + 0.06], [0.28, 0.28, 0.06], { round: 0.05 }),
   box('leverYellow', [x + W * 0.16, y + H * 0.62, z + D + 0.06], [0.28, 0.28, 0.06], { round: 0.05 }),
 ];
+
+/** Press on one side, a female thread on the other. It screws right onto a nipple. */
+export function pressFemaleAdapter(part, ctx) {
+  const { insertion } = part.extra;
+  const L = part.length;
+  return {
+    prims: [
+      pressSocket(ctx, 'bronze', nominal(part.ports[0].size), [0, 0, 0], [1, 0, 0], insertion),
+      hex('bronze', [insertion, 0, 0], [1, 0, 0], L - insertion, part.diameter),
+    ],
+    ports: { press: { ...port(part, 'press', [0, 0, 0], [-1, 0, 0]), insertion }, thread: port(part, 'thread', [L, 0, 0], [1, 0, 0]) },
+    path: [[0, 0, 0], [L, 0, 0]],
+  };
+}

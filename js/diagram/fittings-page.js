@@ -1,62 +1,82 @@
-// Page 2: every fitting, in order. All of it is drawn from fittings-data.js.
-import { COLOR, boldText, centered, group, middle, page, pipe, text } from './svg.js';
-import { badge, brass, copper, flexLine, pill, pillWidth, pumpWheel, valveUpright } from './symbols.js';
-import { FOOTNOTE, LISTS, RUNS } from './fittings-data.js';
+// Page 2: every fitting, in order. All of it is drawn from fittings-data.js, with the pictures of symbols.js.
+import { planTitle } from '../plan/config.js';
+import { boldText, group, middle, page, rect, text } from './svg.js';
+import { INK, pipe } from './detail/shapes.js';
+import { HALF, RADIUS } from './fittings/metal.js';
+import { badge, picture, pill, pillWidth } from './symbols.js';
+import { FOOTNOTE, listsFor, runsFor } from './fittings-data.js';
+import { textWidth } from '../pdf/font-widths.js';
 
-const TITLE = 'Every fitting, in order';
-const SIZE = { width: 1700, height: 1100 };
-const COLUMN = { first: 40, pitch: 410 };
-const ROW = 30;
-const LINE = 16;
-const LABEL = 37.5;
-const PER = { heaters: 'Per heater', tanks: 'Per tank', pumps: 'Per pump' };
+const titleOf = (plan) => `${planTitle(plan)}: every fitting, in order`;
+/** The page grew from 1700 to 1820 wide for bigger pictures, so its words grew too and print as large as before. */
+const SIZE = { width: 1820, height: 1164 };
+const TITLE = { y: 60, size: 26, height: 46, pad: 24 };
+const COLUMN = { first: 44, pitch: 352, top: 100 };
+const ROW = 2 * HALF;
+/** From the left side of a column to the pipe, and to the numbers. */
+const LINE = 32;
+const LABEL = 70;
+const WORDS = 14;
+const LINES_APART = 15.5;
+const HEAD = { title: 14, per: 31, height: 40 };
+const GAP = 20;
+const LIST = { row: 30, picture: 0.58, height: 22 };
+const PER = { heaters: 'Per heater', tanks: 'Per tank', pumps: 'Per pump', units: 'Per unit' };
 
-const SYMBOLS = {
-  port: (x, y) => centered(x, y, 30, 24, { fill: COLOR.tank, w: 1.6, r: 4 }),
-  valve: (x, y) => valveUpright(x, y),
-  brass: (x, y) => brass(x, y, 18, 16),
-  copper: (x, y) => copper(x, y, 18, 16),
-  flex: (x, y) => flexLine(x, y - 13, 26),
-  box: (x, y) => centered(x, y, 26, 16, { w: 1.2, r: 3 }),
-  pump: (x, y) => pumpWheel(x, y, 12, 'down', COLOR.cold),
-  pipe: () => '',
+/** One or two lines, their middle at height y. */
+const words = (x, y, value, { size = WORDS, fill } = {}) => {
+  const lines = value.split('\n');
+  return lines.map((part, i) => text(x, y + size * 0.35 + (i - (lines.length - 1) / 2) * (size + LINES_APART - WORDS), part, { size, fill }));
 };
 
-const words = (x, y, value) => text(x, y + 4.4, value);
-const badgeAt = (x, y, number, value) => [badge(x, y, number, 11), words(x + 20, y, value)];
-
 function label(left, y, mark, value) {
-  if (mark === null) return words(left + 44, y, value);
-  if (typeof mark === 'number') return badgeAt(left + 48, y, mark, value);
+  if (mark === null) return words(left + LABEL, y, value);
+  if (/^(\d+|[A-Z])$/.test(mark)) return [badge(left + LABEL + 12, y, mark), words(left + LABEL + 30, y, value)];
   const width = pillWidth(mark);
-  return [pill(left + LABEL + width / 2, y, mark), words(left + LABEL + width + 6, y, value)];
+  return [pill(left + LABEL + width / 2, y, mark), words(left + LABEL + width + 7, y, value)];
 }
 
-const leftOf = (column) => COLUMN.first + COLUMN.pitch * column;
-const howMany = (per, plan) => (per ? `${PER[per]} (${plan[per]})` : 'Once');
+const howMany = (per, plan) => (per ? `${PER[per]} (${per === 'units' ? plan.tanks : plan[per]})` : 'Once');
 
-function run({ column, y, title, color, per, rows }, plan) {
-  const left = leftOf(column);
-  const at = (i) => y + ROW * i;
-  const bottom = at(rows.length - 1) + 12;
+/** Copper pipe has the water color along both sides. All other parts meet each other, so nothing is behind them. */
+const water = (kind, x, y, { size = '1', color }) => (kind === 'pipe' ? pipe('run', [[x, y - HALF], [x, y + HALF]], color, 2 * RADIUS[size] + 5) : '');
+
+function run(item, plan, left, top) {
+  const { title, color, per, rows, size = '1' } = item;
+  const x = left + LINE;
+  const at = (i) => top + HEAD.height + HALF + ROW * i;
   return group({ 'data-run': title },
-    boldText(left, y - 40, title, { size: 16, fill: color }), text(left, y - 23, howMany(per, plan), { size: 12, fill: COLOR.edge }),
-    pipe('run', [[left + LINE, y - 4], [left + LINE, bottom]], color, 5),
-    rows.map(([symbol, mark, value], i) => group({ 'data-row': symbol }, SYMBOLS[symbol](left + LINE, at(i)), label(left, at(i), mark, value))));
+    boldText(left, top + HEAD.title, title, { size: 17, fill: color }), text(left, top + HEAD.per, howMany(per, plan), { size: 13, fill: INK.gray }),
+    rows.map(([kind, mark, value, own], i) => group({ 'data-row': kind }, water(kind, x, at(i), item), picture(kind, x, at(i), { size: own ?? size, color, last: i === rows.length - 1 }), label(left, at(i), mark, value))));
 }
 
-function list({ column, y, step, title, color, per, titleGap = 41, indent, rows }, plan) {
-  const left = leftOf(column);
+function list({ title, color, rows, note }, left, top) {
+  const at = (i) => top + LIST.height + LIST.row * (i + 0.5);
   return group({ 'data-run': title },
-    boldText(left, y - titleGap, title, { size: 16, fill: color }), per ? text(left, y - 24, howMany(per, plan), { size: 12, fill: COLOR.edge }) : '',
-    rows.map(([number, value], i) => badgeAt(left + indent, y + step * i, number, value)));
+    boldText(left, top + HEAD.title, title, { size: 17, fill: color }),
+    rows.map(([kind, mark, value, size = '1'], i) => [picture(kind, left + LINE / 2 + 4, at(i), { size, last: true, color: INK.gray, scale: LIST.picture }), badge(left + LINE + 20, at(i), mark), words(left + LINE + 38, at(i), value)]),
+    note ? words(left, at(rows.length) + 4, note, { size: 12.4, fill: INK.gray }) : '');
+}
+
+const heightOf = ({ rows }) => HEAD.height + ROW * rows.length;
+/** Stacks what is in each column, from the top. */
+function columns(plan) {
+  const [runs, lists] = [runsFor(plan), listsFor(plan)];
+  const inColumn = (items, item) => items.filter(({ column }) => column === item.column);
+  const heightAbove = (items) => items.reduce((sum, item) => sum + heightOf(item) + GAP, 0);
+  const left = ({ column }) => COLUMN.first + COLUMN.pitch * column;
+  return [
+    runs.map((item) => run(item, plan, left(item), COLUMN.top + heightAbove(inColumn(runs, item).slice(0, inColumn(runs, item).indexOf(item))))),
+    lists.map((item) => list(item, left(item), COLUMN.top + heightAbove(inColumn(runs, item)))),
+  ];
+}
+
+function titleBox(title) {
+  const width = textWidth(title, TITLE.size, true) + 2 * TITLE.pad;
+  return [rect((SIZE.width - width) / 2, TITLE.y - 32, width, TITLE.height, { w: 2, r: 8 }), middle(SIZE.width / 2, TITLE.y, title, { size: TITLE.size, bold: true })];
 }
 
 /** plan (from makePlan) -> SVG text. */
 export function fittingsPage(plan) {
-  return page(SIZE.width, SIZE.height, TITLE, [
-    middle(SIZE.width / 2, 46, TITLE, { size: 24, bold: true }),
-    RUNS.map((item) => run(item, plan)), LISTS.map((item) => list(item, plan)),
-    text(COLUMN.first, 1050, FOOTNOTE, { fill: COLOR.note }),
-  ]);
+  return page(SIZE.width, SIZE.height, titleOf(plan), [titleBox(titleOf(plan)), columns(plan), text(COLUMN.first, SIZE.height - 26, FOOTNOTE, { size: WORDS, fill: INK.gray })]);
 }

@@ -163,7 +163,7 @@ export function checkValveArrows(sys) {
   return sys.instances.filter((i) => i.partId?.startsWith('check_')).map((inst) => {
     const matches = sys.flows.map((f) => ({ line: f.name, from: placeOnPath(f.pts, inst.ports.in.p), to: placeOnPath(f.pts, inst.ports.out.p) }))
       .filter(({ from, to }) => from.gap < 0.1 && to.gap < 0.1);
-    // Water flows through every one except the spare pump's, so "drawn" must be checked too.
+    // A valve no drawn water goes through would pass, so "drawn" must be checked too.
     return { id: inst.id, partId: inst.partId, line: matches[0]?.line ?? null, drawn: matches.length > 0, ok: matches.every(({ from, to }) => to.s > from.s) };
   });
 }

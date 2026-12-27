@@ -282,13 +282,16 @@ export function flexLine(part, ctx, { pts = null, ends = null }) {
   const spine = pts ?? [[n, 0, 0], [L - n, 0, 0]];
   const { bottom, top, bottomDir, topDir } = ends ?? { bottom: [0, 0, 0], top: [L, 0, 0], bottomDir: NX, topDir: PX };
   const inward = (d) => d.map((v) => -v);
+  const topPort = port(part, 'top', top, topDir);
+  const e = topPort.kind === 'npt-m' ? ctx.npt.sizes[topPort.size].engagement : 0;
   return {
     prims: [
       hex('nut', bottom, inward(bottomDir), n, af),
-      hex('nut', top, inward(topDir), n, af),
+      hex('nut', top.map((v, i) => v - topDir[i] * e), inward(topDir), n, af),
+      ...(e ? [thread(ctx, 'steel', topPort.size, top, inward(topDir))] : []),
       tube('stainless', spine, part.diameter / 2, { ridge }),
     ],
-    ports: { bottom: port(part, 'bottom', bottom, bottomDir), top: port(part, 'top', top, topDir) },
+    ports: { bottom: port(part, 'bottom', bottom, bottomDir), top: topPort },
     path: pts ? [top, ...spine, bottom] : straightPath(L),
     length: L,
   };

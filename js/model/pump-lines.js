@@ -1,51 +1,59 @@
-// The pumps, one above the other between two upright pipes. One pump per heater, the last is the spare.
-import { sub } from './vec.js';
+// Heaters in pairs, piped like the boiler PDF: one pump for each pair, and tees exactly
+// in the middle so the pipe to and from both heaters is the same length.
 import { runChain } from './assembly.js';
-import { bridge, cornerAt, fittingAt, joinTees, reach } from './mains.js';
-import { ab, pipeStep, pressToThread, threadToPress, teeOnBranch, PIPE, UP, LEFT } from './steps.js';
+import { bridge, fittingAt, reach, smallCornerAt } from './mains.js';
+import { pipeStep, pressToThread, threadToPress, PIPE, UP, DOWN, LEFT, RIGHT } from './steps.js';
+import { heaterPort, placeHeaterUnit } from './heater-lines.js';
 
-function pumpLine(asm, tee, meta) {
+/** Off the main, a corner brings the water in line with the heaters. */
+export const pumpStart = (asm, tee, meta) => smallCornerAt(asm, tee.ports.branch, asm.ctx.layout.pumps.line_in_front_of_main + tee.frame.o[2] - tee.ports.branch.p[2], LEFT, PIPE.cold, meta);
+
+/** Level, pumping left: shutoff flange, pump, shutoff flange, straight pipe, check valve. */
+export function pumpLine(asm, from, meta) {
   const s = asm.ctx.layout.pumps;
   const copper = (exposed) => pipeStep('cu_1', exposed, PIPE.cold);
-  return runChain(asm, 'Pump line', tee.ports.branch, [
-    copper(s.tee_exposed), pressToThread('adapt_1c'),
+  return runChain(asm, 'Pump line', from, [
+    copper(s.start_exposed), pressToThread('adapt_1c'),
     { part: 'pump_flange', entry: 'pipe', exit: 'pump', up: UP, opts: { side: -1 } },
     { part: 'pump', entry: 'suction', exit: 'discharge', up: UP },
     { part: 'pump_flange', entry: 'pump', exit: 'pipe', up: UP, opts: { side: 1 } },
-    threadToPress('adapt_1c'), copper(s.to_check_exposed),
-    { part: 'check_1', entry: 'in', exit: 'out', up: UP }, copper(s.check_exposed), teeOnBranch('tee_221', UP),
+    threadToPress('adapt_1c'), copper(s.to_check_exposed), { part: 'check_1', entry: 'in', exit: 'out', up: UP },
   ], { meta });
 }
 
-const capOff = (asm, port, meta) => runChain(asm, meta.line, port, [pipeStep('cu_2', asm.ctx.layout.pumps.header_stub, PIPE.cold), { part: 'cap_p2', entry: 'a' }], { meta });
-
-/** From the first tank's tee: corner, upright with one tee per pump, then each pump across to the second upright. */
-export function placePumps(asm, plan, tankTee) {
-  const s = asm.ctx.layout.pumps;
-  const from = { line: 'From tanks' };
-  const to = { line: 'Tank water to heaters' };
-  const start = tankTee.ports.run_a;
-  const corner = cornerAt(asm, start, reach(start, [-s.header_left_of_tank, 0, 0]), UP, PIPE.cold, from);
-  const tees = Array.from({ length: plan.pumps }).reduce((list, _, i) => {
-    const port = i ? list[i - 1].ports.run_b : corner.ports.b;
-    const height = corner.frame.o[1] + s.first_above_main + i * s.spacing;
-    const tee = fittingAt(asm, port, height - port.p[1], { part: 'tee_221', entry: 'run_a', exit: 'run_b', up: LEFT }, PIPE.cold, from);
-    return [...list, tee];
-  }, []);
-  capOff(asm, tees.at(-1).ports.run_b, from);
-  const pumps = tees.map((tee, i) => pumpLine(asm, tee, { unit: `Pump ${i + 1}${plan.spare && i === tees.length - 1 ? ' (spare)' : ''}` }));
-  const outTees = pumps.map((p) => p.last);
-  joinTees(asm, outTees, PIPE.cold, to);
-  capOff(asm, outTees.at(-1).ports.run_b, to);
-  return { corner, tees, pumps, outTees };
+/** The line between two heaters with its tee in the exact middle. One heater alone gets a corner there. */
+function middleOf(asm, lines, x, turn, mat, meta) {
+  const [left, right] = lines;
+  const distance = x - left.end.p[0];
+  if (!right) {
+    const corner = smallCornerAt(asm, left.end, distance, turn, mat, meta);
+    return { inst: corner, port: corner.ports.b };
+  }
+  const tee = fittingAt(asm, left.end, distance, { part: 'tee_1', entry: 'run_a', exit: 'run_b', up: turn }, mat, meta, 'cu_1');
+  bridge(asm, tee.ports.run_b, right.end, 'cu_1', mat, meta);
+  return { inst: tee, port: tee.ports.branch };
 }
 
-/** Second upright down to the main under the heaters, then across to the nearest heater. */
-export function joinHeaters(asm, outTees, coldTee) {
-  const meta = { line: 'Tank water to heaters' };
-  const port = outTees[0].ports.run_a;
-  const drop = -sub(coldTee.frame.o, port.p)[1];
-  const corner = cornerAt(asm, port, drop, LEFT, PIPE.cold, meta);
-  bridge(asm, corner.ports.b, coldTee.ports.run_b, 'cu_2', PIPE.cold, meta);
-  return corner;
+/** One or two heaters, and the pipe up from their pump. `first` counts the heaters to the left. `hotTurn`: which way the heated water leaves. */
+export function placeGroup(asm, { size, hotTurn, first, middle, depth, pump, meta }) {
+  const half = asm.ctx.layout.heaters.spacing / 2;
+  const cold = heaterPort(asm.ctx, 'cold_in').x;
+  const units = [-1, 1].slice(0, size).map((k, i) => placeHeaterUnit(asm, first + i, middle + k * half - cold, depth, k < 0 ? RIGHT : LEFT));
+  const coldMiddle = middleOf(asm, units.map((u) => u.cold), middle, DOWN, PIPE.cold, { ...meta, line: 'Cooler water to heaters' });
+  const hotMiddle = middleOf(asm, units.map((u) => u.hot), middle - cold + heaterPort(asm.ctx, 'hot_out').x, hotTurn, PIPE.hot, { ...meta, line: 'Heated water from heaters' });
+  const line = { ...meta, line: 'Pump line' };
+  const corner = smallCornerAt(asm, pump.end, reach(pump.end, [middle, 0, 0]), UP, PIPE.cold, line);
+  bridge(asm, corner.ports.b, coldMiddle.port, 'cu_1', PIPE.cold, line);
+  return { units, coldMiddle, hotMiddle, corner };
+}
+
+/** One pump and one tank: down from the middle, right, up, and into the tank, all in 1 in pipe. */
+export function heatedDirect(asm, hotMiddle, tankCorner) {
+  const meta = { line: 'Heated water to tank' };
+  const height = asm.ctx.layout.mains.direct_heated_height;
+  const top = tankCorner.ports.b;
+  const right = smallCornerAt(asm, top, top.p[1] - height, LEFT, PIPE.hot, meta);
+  const left = smallCornerAt(asm, right.ports.b, reach(right.ports.b, hotMiddle.port.p), UP, PIPE.hot, meta);
+  bridge(asm, left.ports.b, hotMiddle.port, 'cu_1', PIPE.hot, meta);
+  return [left, right];
 }

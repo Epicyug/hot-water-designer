@@ -257,8 +257,8 @@
     },
     {
       "id": "pump",
-      "part": "Bronze circulator, 1/6 HP 115 V",
-      "model": "Bell & Gossett PL-36B (1BL003LF)",
+      "part": "Bronze circulator, 1/6 HP 115 V, flanged",
+      "model": "Hydro Smart HS2699-3SPDBRZ",
       "length": 6.375,
       "width": 8.625,
       "height": null,
@@ -290,12 +290,21 @@
         "conduit_box_above_center": 3.5,
         "flange_thickness": 0.5
       },
-      "source_url": "https://cdn11.bigcommerce.com/s-h7xitcpvze/content/products/specifications/bg1bl001.pdf",
-      "status": "verified",
+      "source_url": "https://www.menards.com/main/plumbing/hydronic-radiant-heat/radiant-heat-manifolds-components/hydro-smart-1-6-hp-bronze-circulator-pump/hs2699-3spdbrz/p-1569911331486-c-8523.htm",
+      "status": "estimated",
       "estimated_fields": [
+        "length",
+        "width",
+        "diameter",
+        "extra.A_overall",
+        "extra.B_flange_to_flange",
+        "extra.C_motor_end_to_flange_center",
+        "extra.D",
+        "extra.E",
+        "extra.conduit_box_above_center",
         "extra.flange_thickness"
       ],
-      "note": "Manufacturer marks these as approximate. Motor shaft must be horizontal."
+      "note": "No drawing found. Sizes borrowed from the Bell & Gossett PL-36B, also a 1/6 HP flanged bronze pump. Motor shaft must be level."
     },
     {
       "id": "recirc_pump",
@@ -592,16 +601,16 @@
     },
     {
       "id": "flex",
-      "part": "1 in corrugated stainless flex, 24 in",
-      "model": "Eastman 447524",
-      "length": 24,
+      "part": "3/4 in corrugated stainless flex, 18 in",
+      "model": "Easyflex EFWC-034-SS-1011-18",
+      "length": 18,
       "width": null,
       "height": null,
-      "diameter": 1.25,
+      "diameter": 1.0,
       "ports": [
         {
           "name": "bottom",
-          "size": "1 NPT",
+          "size": "3/4 NPT",
           "type": "female",
           "position": {
             "end": "A"
@@ -609,25 +618,25 @@
         },
         {
           "name": "top",
-          "size": "1 NPT",
-          "type": "female",
+          "size": "3/4 NPT",
+          "type": "male",
           "position": {
             "end": "B"
           }
         }
       ],
       "extra": {
-        "nut_af": 1.6,
-        "nut_height": 0.9
+        "nut_af": 1.3,
+        "nut_height": 0.8
       },
-      "source_url": "https://assets.freshwatersystems.com/image/upload/s--JLWf2oqS--/efunqwtlpmubuiekn6m4.pdf",
-      "status": "verified",
+      "source_url": "https://www.webstaurantstore.com/easyflex-efwc-034-ss-1011-18-18-stainless-steel-water-heater-connector-with-3-4-female-connection-and-3-4-male-connection/453W34S1118.html",
+      "status": "estimated",
       "estimated_fields": [
         "diameter",
         "extra.nut_af",
         "extra.nut_height"
       ],
-      "note": "Length and end sizes are from the sheet. It prints no outside size, nut size or smallest bend. Rated 125 psi, 40 to 160 F."
+      "note": "Length and end sizes are from the listing. No drawing found for the outside sizes. Male end up into the IV valve. Rated 125 psi."
     },
     {
       "id": "control",
@@ -725,43 +734,6 @@
       "note": "Length is from the store page. The maker's sheet has no dimensions."
     },
     {
-      "id": "ball_1",
-      "part": "1 in shutoff, threaded",
-      "model": "Bluefin BVT100",
-      "length": 2.97,
-      "width": null,
-      "height": 2.25,
-      "diameter": 1.7,
-      "ports": [
-        {
-          "name": "a",
-          "size": "1 NPT",
-          "type": "female",
-          "position": {
-            "end": "A"
-          }
-        },
-        {
-          "name": "b",
-          "size": "1 NPT",
-          "type": "female",
-          "position": {
-            "end": "B"
-          }
-        }
-      ],
-      "extra": {
-        "bore": 0.984,
-        "handle_length": 4.29
-      },
-      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-BVT100-Submittal-Sheet.pdf",
-      "status": "verified",
-      "estimated_fields": [
-        "diameter"
-      ],
-      "note": ""
-    },
-    {
       "id": "ball_34",
       "part": "3/4 in shutoff, threaded",
       "model": "Bluefin BVT075",
@@ -841,11 +813,11 @@
     },
     {
       "id": "check_1",
-      "part": "1 in check valve, spring, press",
-      "model": "Legend 105-455NL",
+      "part": "1 in check valve, swing, press",
+      "model": "Bluefin PRSC100",
       "length": 3.39,
       "width": null,
-      "height": null,
+      "height": 1.6,
       "diameter": 1.77,
       "ports": [
         {
@@ -868,10 +840,15 @@
       "extra": {
         "insertion": 0.875
       },
-      "source_url": "https://res.cloudinary.com/dzhpkjoqj/Legend/P-450NL_SPEC.pdf",
-      "status": "verified",
-      "estimated_fields": [],
-      "note": ""
+      "source_url": "https://www.supplyhouse.com/Bluefin-PRSC100-1-Press-Swing-Check-Valve-Lead-Free",
+      "status": "estimated",
+      "estimated_fields": [
+        "length",
+        "height",
+        "diameter",
+        "extra.insertion"
+      ],
+      "note": "No drawing found. Sizes borrowed from the Legend 105-455NL. A swing valve must lie level with its cap up."
     },
     {
       "id": "check_112",
@@ -1044,70 +1021,6 @@
       "note": ""
     },
     {
-      "id": "nip_1x3",
-      "part": "Brass nipple 1 x 3 in",
-      "model": "Bluefin BRN100-300",
-      "length": 3,
-      "width": null,
-      "height": null,
-      "diameter": 1.315,
-      "ports": [
-        {
-          "name": "a",
-          "size": "1 NPT",
-          "type": "male",
-          "position": {
-            "end": "A"
-          }
-        },
-        {
-          "name": "b",
-          "size": "1 NPT",
-          "type": "male",
-          "position": {
-            "end": "B"
-          }
-        }
-      ],
-      "extra": {},
-      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin_BRN_SpecSheet_Rev26.pdf",
-      "status": "verified",
-      "estimated_fields": [],
-      "note": "One between each 1 in shutoff and its flex line."
-    },
-    {
-      "id": "nip_1x2",
-      "part": "Brass nipple 1 x 2 in",
-      "model": "Bluefin BRN100-200",
-      "length": 2,
-      "width": null,
-      "height": null,
-      "diameter": 1.315,
-      "ports": [
-        {
-          "name": "a",
-          "size": "1 NPT",
-          "type": "male",
-          "position": {
-            "end": "A"
-          }
-        },
-        {
-          "name": "b",
-          "size": "1 NPT",
-          "type": "male",
-          "position": {
-            "end": "B"
-          }
-        }
-      ],
-      "extra": {},
-      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin_BRN_SpecSheet_Rev26.pdf",
-      "status": "verified",
-      "estimated_fields": [],
-      "note": "Part of the 1 to 3/4 reducer. Screws into the flex line."
-    },
-    {
       "id": "nip_34x2",
       "part": "Brass nipple 3/4 x 2 in",
       "model": "Bluefin BRN075-200",
@@ -1137,7 +1050,7 @@
       "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin_BRN_SpecSheet_Rev26.pdf",
       "status": "verified",
       "estimated_fields": [],
-      "note": "Two in the 1 to 3/4 reducers, one under the expansion tank shutoff."
+      "note": "Under the expansion tank."
     },
     {
       "id": "coup_2x112",
@@ -1175,43 +1088,6 @@
         "extra.small_end_diameter"
       ],
       "note": ""
-    },
-    {
-      "id": "coup_1x34",
-      "part": "Brass coupling 1 x 3/4 (the 1 to 3/4 reducer)",
-      "model": "Bluefin BRC100-075",
-      "length": 1.57,
-      "width": null,
-      "height": null,
-      "diameter": 1.7,
-      "ports": [
-        {
-          "name": "a",
-          "size": "1 NPT",
-          "type": "female",
-          "position": {
-            "end": "A"
-          }
-        },
-        {
-          "name": "b",
-          "size": "3/4 NPT",
-          "type": "female",
-          "position": {
-            "end": "B"
-          }
-        }
-      ],
-      "extra": {
-        "small_end_diameter": 1.42
-      },
-      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-BRC100-075-Submittal-Sheet.pdf",
-      "status": "verified",
-      "estimated_fields": [
-        "diameter",
-        "extra.small_end_diameter"
-      ],
-      "note": "The middle of the 1 to 3/4 reducer."
     },
     {
       "id": "cap_2",
@@ -2145,44 +2021,6 @@
       "note": "The Watts sheet shows the cold inlet as 1-1/2 in, but the store page and your PDF say 2 in. Drawn as 2 in. Ask Watts before you buy the fittings."
     },
     {
-      "id": "balance",
-      "part": "1 in balancing valve",
-      "model": "Bell & Gossett Circuit Setter Plus CB-1 LF (117416LF)",
-      "length": 3.81,
-      "width": null,
-      "height": 1.65,
-      "diameter": 1.64,
-      "ports": [
-        {
-          "name": "in",
-          "size": "1 NPT",
-          "type": "female",
-          "position": {
-            "end": "A"
-          }
-        },
-        {
-          "name": "out",
-          "size": "1 NPT",
-          "type": "female",
-          "position": {
-            "end": "B"
-          }
-        }
-      ],
-      "extra": {
-        "B_body_back_to_knob_top": 2.47,
-        "C_across_test_ports": 3.42
-      },
-      "source_url": "https://24hr.supply/content/a-549lfp-f.pdf",
-      "status": "verified",
-      "estimated_fields": [
-        "height",
-        "diameter"
-      ],
-      "note": "Sheet prints length as 3.91 in but 96.8 mm, which is 3.81; stores also say 3.81. Sheet gives 2.47 from body back to knob top; the split at pipe center is estimated. Two test ports stick out to one side."
-    },
-    {
       "id": "tank_relief_1",
       "part": "T&P relief valve, 1 in",
       "model": "Rheem SP9012B",
@@ -2274,6 +2112,187 @@
       "status": "verified",
       "estimated_fields": [],
       "note": "32 inside, 33 outside. Depth is given as at least 2-1/2."
-    }
-  ]
+    },
+    {
+      "id": "coup_2x1",
+      "part": "Brass coupling 2 x 1",
+      "model": "Bluefin BRC200-100",
+      "length": 2.05,
+      "width": null,
+      "height": null,
+      "diameter": 2.96,
+      "ports": [
+        {
+          "name": "a",
+          "size": "2 NPT",
+          "type": "female",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "1 NPT",
+          "type": "female",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "small_end_diameter": 1.77
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/BRC200-100.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter",
+        "extra.small_end_diameter"
+      ],
+      "note": ""
+    },
+    {
+      "id": "tee_1",
+      "part": "1 in press tee",
+      "model": "Bluefin CPT100",
+      "length": 3.82,
+      "width": null,
+      "height": null,
+      "diameter": null,
+      "ports": [
+        {
+          "name": "run_a",
+          "size": "1 press",
+          "type": "press",
+          "position": {
+            "end": "A",
+            "from_center": 1.91
+          }
+        },
+        {
+          "name": "run_b",
+          "size": "1 press",
+          "type": "press",
+          "position": {
+            "end": "B",
+            "from_center": 1.91
+          }
+        },
+        {
+          "name": "branch",
+          "size": "1 press",
+          "type": "press",
+          "position": {
+            "end": "side",
+            "from_center": 1.73
+          }
+        }
+      ],
+      "extra": {
+        "A1": 0.96,
+        "A2": 0.79,
+        "insertion_run": 0.95,
+        "insertion_branch": 0.94
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CPT100-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [],
+      "note": "Insertion = L - A."
+    },
+    {
+      "id": "adapt_1x34",
+      "part": "1 in press x 3/4 male adapter",
+      "model": "Bluefin CPM100-075",
+      "length": 1.96,
+      "width": null,
+      "height": null,
+      "diameter": 1.4,
+      "ports": [
+        {
+          "name": "press",
+          "size": "1 press",
+          "type": "press",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "thread",
+          "size": "3/4 NPT",
+          "type": "male",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "A": 0.944,
+        "insertion": 1.016
+      },
+      "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bluefin-CPM100-075-Submittal-Sheet.pdf",
+      "status": "verified",
+      "estimated_fields": [
+        "diameter"
+      ],
+      "note": "At the bottom of each flex line."
+    },
+    {
+      "id": "ball_1p",
+      "part": "1 in shutoff, press",
+      "model": "Watts 88009014",
+      "length": 4.125,
+      "width": null,
+      "height": 2.3125,
+      "diameter": 1.875,
+      "ports": [
+        {
+          "name": "a",
+          "size": "1 press",
+          "type": "press",
+          "position": {
+            "end": "A"
+          }
+        },
+        {
+          "name": "b",
+          "size": "1 press",
+          "type": "press",
+          "position": {
+            "end": "B"
+          }
+        }
+      ],
+      "extra": {
+        "handle_length": 4.4375,
+        "insertion": 1.1875
+      },
+      "source_url": "https://www.webstaurantstore.com/documents/specsheets/es-lffbv-3-press-m2.pdf",
+      "status": "estimated",
+      "estimated_fields": [
+        "length",
+        "height",
+        "diameter",
+        "extra.handle_length",
+        "extra.insertion"
+      ],
+      "note": "No drawing found for 88009014. Sizes are from the matching Watts press valve 88005495."
+    },
+    {"id": "cu_212", "part": "2-1/2 in copper pipe, Type L", "model": "ASTM B88", "length": null, "width": null, "height": null, "diameter": 2.625, "ports": [], "extra": {"wall": 0.08}, "source_url": "https://engineeringtoolbox.com/astm-copper-tubes-d_779.html", "status": "verified", "estimated_fields": [], "note": "Length comes from the layout."},
+    {"id": "cu_3", "part": "3 in copper pipe, Type L", "model": "ASTM B88", "length": null, "width": null, "height": null, "diameter": 3.125, "ports": [], "extra": {"wall": 0.09}, "source_url": "https://engineeringtoolbox.com/astm-copper-tubes-d_779.html", "status": "verified", "estimated_fields": [], "note": "Length comes from the layout."},
+    {"id": "ell_212", "part": "2-1/2 in press elbow", "model": "Viega 20623", "length": 4.88, "width": null, "height": null, "diameter": null, "ports": [{"name": "a", "size": "2-1/2 press", "type": "press", "position": {"end": "A", "from_center": 4.88}}, {"name": "b", "size": "2-1/2 press", "type": "press", "position": {"end": "B", "from_center": 4.88}}], "extra": {"A_center_to_stop": 3.19, "L_center_to_end": 4.88, "insertion": 1.69}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "verified", "estimated_fields": [], "note": ""},
+    {"id": "ell_3", "part": "3 in press elbow", "model": "Viega 20628", "length": 5.73, "width": null, "height": null, "diameter": null, "ports": [{"name": "a", "size": "3 press", "type": "press", "position": {"end": "A", "from_center": 5.73}}, {"name": "b", "size": "3 press", "type": "press", "position": {"end": "B", "from_center": 5.73}}], "extra": {"A_center_to_stop": 3.76, "L_center_to_end": 5.73, "insertion": 1.97}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "verified", "estimated_fields": [], "note": ""},
+    {"id": "cap_p212", "part": "2-1/2 in press cap", "model": "Viega 20833", "length": 2.11, "width": null, "height": null, "diameter": 2.95, "ports": [{"name": "a", "size": "2-1/2 press", "type": "press", "position": {"end": "A"}}], "extra": {"A": 0.39, "insertion": 1.72}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "verified", "estimated_fields": ["diameter"], "note": ""},
+    {"id": "cap_p3", "part": "3 in press cap", "model": "Viega 20843", "length": 2.36, "width": null, "height": null, "diameter": 3.47, "ports": [{"name": "a", "size": "3 press", "type": "press", "position": {"end": "A"}}], "extra": {"A": 0.39, "insertion": 1.97}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "verified", "estimated_fields": ["diameter"], "note": ""},
+    {"id": "ball_212", "part": "2-1/2 in shutoff, press", "model": "Viega 78300", "length": 7.47, "width": null, "height": 4.02, "diameter": 3.95, "ports": [{"name": "a", "size": "2-1/2 press", "type": "press", "position": {"end": "A"}}, {"name": "b", "size": "2-1/2 press", "type": "press", "position": {"end": "B"}}], "extra": {"handle_length": 11.22, "insertion": 1.69}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "estimated", "estimated_fields": ["length", "diameter", "extra.handle_length", "extra.insertion"], "note": "The sheet lists A, B, H and L without a clear drawing. A is read as the body length and L as the handle."},
+    {"id": "ball_3", "part": "3 in shutoff, press", "model": "Viega 78305", "length": 8.15, "width": null, "height": 4.37, "diameter": 4.6, "ports": [{"name": "a", "size": "3 press", "type": "press", "position": {"end": "A"}}, {"name": "b", "size": "3 press", "type": "press", "position": {"end": "B"}}], "extra": {"handle_length": 11.22, "insertion": 1.97}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "estimated", "estimated_fields": ["length", "diameter", "extra.handle_length", "extra.insertion"], "note": "The sheet lists A, B, H and L without a clear drawing. A is read as the body length and L as the handle."},
+    {"id": "tee_222", "part": "2 x 2 x 2 press tee", "model": "Viega 77477", "length": 5.9, "width": null, "height": null, "diameter": null, "ports": [{"name": "run_a", "size": "2 press", "type": "press", "position": {"end": "A", "from_center": 2.95}}, {"name": "run_b", "size": "2 press", "type": "press", "position": {"end": "B", "from_center": 2.95}}, {"name": "branch", "size": "2 press", "type": "press", "position": {"end": "side", "from_center": 2.95}}], "extra": {"A1": 1.37, "A3": 1.37, "insertion_run": 1.58, "insertion_branch": 1.58}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "verified", "estimated_fields": [], "note": "Insertion = L - A."},
+    {"id": "tee_15", "part": "1-1/2 x 1-1/2 x 1-1/2 press tee", "model": "Bluefin CPT150", "length": 5.24, "width": null, "height": null, "diameter": null, "ports": [{"name": "run_a", "size": "1-1/2 press", "type": "press", "position": {"end": "A", "from_center": 2.62}}, {"name": "run_b", "size": "1-1/2 press", "type": "press", "position": {"end": "B", "from_center": 2.62}}, {"name": "branch", "size": "1-1/2 press", "type": "press", "position": {"end": "side", "from_center": 2.62}}], "extra": {"A1": 1.16, "A3": 1.16, "insertion_run": 1.46, "insertion_branch": 1.46}, "source_url": "https://www.supplyhouse.com/Bluefin-CPT150-1-1-2-Press-Copper-Tee", "status": "estimated", "estimated_fields": ["length", "ports[run_a,run_b,branch].position.from_center", "extra.A1", "extra.A3", "extra.insertion_run", "extra.insertion_branch"], "note": "No drawing read for CPT150. A = the one of the Bluefin 2 x 2 x 1-1/2 tee, which has the same branch size. Insertion = the one of the Bluefin 1-1/2 elbow. L = A + insertion."},
+    {"id": "tee_212_1", "part": "2-1/2 x 2-1/2 x 1 press tee", "model": "Viega 22293", "length": 5.48, "width": null, "height": null, "diameter": null, "ports": [{"name": "run_a", "size": "2-1/2 press", "type": "press", "position": {"end": "A", "from_center": 2.74}}, {"name": "run_b", "size": "2-1/2 press", "type": "press", "position": {"end": "B", "from_center": 2.74}}, {"name": "branch", "size": "1 press", "type": "press", "position": {"end": "side", "from_center": 2.68}}], "extra": {"A1": 1.04, "A3": 1.77, "insertion_run": 1.7, "insertion_branch": 0.91}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "verified", "estimated_fields": [], "note": "Insertion = L - A."},
+    {"id": "tee_212_112", "part": "2-1/2 x 2-1/2 x 1-1/2 press tee", "model": "Viega 20803", "length": 5.98, "width": null, "height": null, "diameter": null, "ports": [{"name": "run_a", "size": "2-1/2 press", "type": "press", "position": {"end": "A", "from_center": 2.99}}, {"name": "run_b", "size": "2-1/2 press", "type": "press", "position": {"end": "B", "from_center": 2.99}}, {"name": "branch", "size": "1-1/2 press", "type": "press", "position": {"end": "side", "from_center": 3.21}}], "extra": {"A1": 1.3, "A3": 1.78, "insertion_run": 1.69, "insertion_branch": 1.43}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "verified", "estimated_fields": [], "note": "Insertion = L - A."},
+    {"id": "tee_212_2", "part": "2-1/2 x 2-1/2 x 2 press tee", "model": "Viega 20688", "length": 6.46, "width": null, "height": null, "diameter": null, "ports": [{"name": "run_a", "size": "2-1/2 press", "type": "press", "position": {"end": "A", "from_center": 3.23}}, {"name": "run_b", "size": "2-1/2 press", "type": "press", "position": {"end": "B", "from_center": 3.23}}, {"name": "branch", "size": "2 press", "type": "press", "position": {"end": "side", "from_center": 3.34}}], "extra": {"A1": 1.54, "A3": 1.75, "insertion_run": 1.69, "insertion_branch": 1.59}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "verified", "estimated_fields": [], "note": "Insertion = L - A."},
+    {"id": "tee_3_1", "part": "3 x 3 x 1 press tee", "model": "Viega 22308", "length": 6.06, "width": null, "height": null, "diameter": null, "ports": [{"name": "run_a", "size": "3 press", "type": "press", "position": {"end": "A", "from_center": 3.03}}, {"name": "run_b", "size": "3 press", "type": "press", "position": {"end": "B", "from_center": 3.03}}, {"name": "branch", "size": "1 press", "type": "press", "position": {"end": "side", "from_center": 2.92}}], "extra": {"A1": 1.06, "A3": 2.02, "insertion_run": 1.97, "insertion_branch": 0.9}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "verified", "estimated_fields": [], "note": "Insertion = L - A."},
+    {"id": "tee_3_112", "part": "3 x 3 x 1-1/2 press tee", "model": "Viega 20798", "length": 6.58, "width": null, "height": null, "diameter": null, "ports": [{"name": "run_a", "size": "3 press", "type": "press", "position": {"end": "A", "from_center": 3.29}}, {"name": "run_b", "size": "3 press", "type": "press", "position": {"end": "B", "from_center": 3.29}}, {"name": "branch", "size": "1-1/2 press", "type": "press", "position": {"end": "side", "from_center": 3.45}}], "extra": {"A1": 1.32, "A3": 2.03, "insertion_run": 1.97, "insertion_branch": 1.42}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "verified", "estimated_fields": [], "note": "Insertion = L - A."},
+    {"id": "tee_3_2", "part": "3 x 3 x 2 press tee", "model": "Viega 20698", "length": 7.05, "width": null, "height": null, "diameter": null, "ports": [{"name": "run_a", "size": "3 press", "type": "press", "position": {"end": "A", "from_center": 3.524}}, {"name": "run_b", "size": "3 press", "type": "press", "position": {"end": "B", "from_center": 3.524}}, {"name": "branch", "size": "2 press", "type": "press", "position": {"end": "side", "from_center": 3.583}}], "extra": {"A1": 1.555, "A3": 1.988, "insertion_run": 1.97, "insertion_branch": 1.6}, "source_url": "https://pimmedia.winsupplyinc.com/pim/CUT/072023/__261020873_CUT.pdf", "status": "verified", "estimated_fields": [], "note": "Insertion = L - A."},
+    {"id": "adapt_f2", "part": "2 in press x female adapter", "model": "Viega 79370", "length": 2.68, "width": null, "height": null, "diameter": 2.95, "ports": [{"name": "press", "size": "2 press", "type": "press", "position": {"end": "A"}}, {"name": "thread", "size": "2 NPT", "type": "female", "position": {"end": "B"}}], "extra": {"A": 0.41, "insertion": 1.58}, "source_url": "https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/dimensional-documents/DD-PP_ProPress.pdf", "status": "verified", "estimated_fields": ["diameter", "extra.insertion"], "note": "Insertion is the one of the 2 in Viega tee."},
+    {"id": "ball_2t", "part": "2 in shutoff at the tank, press", "model": "Watts 88005498 (LFFBV-3 Press-M2)", "length": 6.0, "width": null, "height": 3.4375, "diameter": 3.375, "ports": [{"name": "a", "size": "2 press", "type": "press", "position": {"end": "A"}}, {"name": "b", "size": "2 press", "type": "press", "position": {"end": "B"}}], "extra": {"handle_length": 6.4375, "insertion": 1.5625}, "source_url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Watts-88005493-Submittal-Sheet.pdf", "status": "verified", "estimated_fields": [], "note": "The same valve as in the capped end."}
+]
 }

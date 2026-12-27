@@ -29,6 +29,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .count button:hover:not(:disabled) { background: #e8eff2; }
 .count button:disabled { color: #a9b6bd; cursor: default; }
 .count output { width: 48px; height: 44px; display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#layouts { display: flex; }
+#layouts button { min-height: 44px; padding: 0 14px; border: 1px solid var(--ink); background: #fff; white-space: nowrap; }
+#layouts button:first-child { border-radius: 8px 0 0 8px; }
+#layouts button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
+#layouts button:hover { background: #e8eff2; }
+#layouts button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 #pumps { margin: 0; color: var(--ink-soft); }
 #tabs { display: flex; gap: 4px; margin-left: auto; align-self: flex-end; }
 #tabs button { min-height: 46px; padding: 0 16px; border: 0; border-bottom: 4px solid transparent; background: none; white-space: nowrap; }
@@ -85,6 +91,7 @@ main > section { position: absolute; inset: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding: 10px var(--edge); }
 .actions button { min-height: 44px; padding: 0 15px; border: 1px solid var(--ink); border-radius: 7px; background: var(--sheet); }
 .actions button:hover { background: #fff; }
+.actions button:disabled { opacity: 0.6; cursor: progress; }
 .pages { overflow: auto; padding: 0 var(--edge) max(18px, env(safe-area-inset-bottom)); }
 .sheet, .list { width: 100%; max-width: 1500px; margin: 0 auto 16px; background: #fff; box-shadow: 0 4px 18px rgb(21 37 47 / .14); }
 .sheet svg { display: block; width: 100%; height: auto; }

@@ -1,8 +1,9 @@
 // Checks the two data files when they are loaded, so a typing mistake gives a clear message.
 import { countFor, fillCounts } from './rules.js';
 
-const SAMPLE_PLAN = { heaters: 2, tanks: 1, pumps: 2 };
+const SAMPLE_PLAN = { heaters: 4, tanks: 1, pumps: 2, direct: false, pipes: { main: '2-1/2', tank: '2' } };
 const REQUIRED_TEXT = ['key', 'no', 'part', 'qty', 'where'];
+const MAIN_PIPES = [undefined, '2', '2-1/2', '3'];
 const OPTIONAL_TEXT = ['size', 'store'];
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -24,11 +25,12 @@ function ruleProblems({ qty, where }) {
   ];
 }
 
-function oneHeaterProblems(change) {
+/** A row may read differently for one pump ("onePump") or for Individual Combo ("combo"). */
+function changeProblems(name, change) {
   if (change === undefined) return [];
-  if (!isObject(change)) return ['"oneHeater" must be an object'];
-  const wrong = Object.entries(change).filter(([name, value]) => !['qty', 'where'].includes(name) || typeof value !== 'string');
-  return [...wrong.map(([name]) => `"oneHeater.${name}" is not allowed or is not text`), ...ruleProblems(change)];
+  if (!isObject(change)) return [`"${name}" must be an object`];
+  const wrong = Object.entries(change).filter(([field, value]) => !['qty', 'where'].includes(field) || typeof value !== 'string');
+  return [...wrong.map(([field]) => `"${name}.${field}" is not allowed or is not text`), ...ruleProblems(change)];
 }
 
 function rowProblems(row) {
@@ -37,8 +39,10 @@ function rowProblems(row) {
     ...REQUIRED_TEXT.filter((name) => typeof row[name] !== 'string' || !row[name].trim()).map((name) => `"${name}" is missing or empty`),
     ...OPTIONAL_TEXT.filter((name) => typeof row[name] !== 'string').map((name) => `"${name}" must be text (it may be empty)`),
     ...(row.link === null || isHttps(row.link) ? [] : ['"link" must be an https address or null']),
+    ...(MAIN_PIPES.includes(row.mainPipe) ? [] : ['"mainPipe" must be 2, 2-1/2 or 3']),
     ...ruleProblems(row),
-    ...oneHeaterProblems(row.oneHeater),
+    ...changeProblems('onePump', row.onePump),
+    ...changeProblems('combo', row.combo),
   ];
 }
 

@@ -6,7 +6,7 @@ import { controlBox } from './shapes-mains.js';
 import { placeAt, placeShapes } from './assembly.js';
 import { RIGHT, UP } from './steps.js';
 
-const drawn = (name, note) => ({ name, note, line: 'Supports' });
+export const drawn = (name, note) => ({ name, note, line: 'Supports' });
 const NOT_REAL = 'Drawn to show where power goes. Not a real length.';
 
 export function heaterStand(asm, heater, outletX) {
@@ -41,7 +41,7 @@ function cord(points, n = 12) {
     }),
   );
 }
-function drawCord(asm, id, name, pts, mat, near, note = NOT_REAL) {
+export function drawCord(asm, id, name, pts, mat, near, note = NOT_REAL) {
   const line = cord(pts);
   return placeShapes(asm, id, [tube(mat, line, asm.ctx.look.cable_radius)], { ...drawn(name, note), cable: true, cableLength: pathLength(line), near: near.map((n) => n.id) });
 }
@@ -67,13 +67,25 @@ export function linkCable(asm, a, b) {
   drawCord(asm, `link-${a.id}`, 'Heater link cable, REU-CSA-C1', [p, add(p, [0.6, -2, 0]), mid, add(q, [-0.6, -2, 0]), q], 'cableGray', [a, b], 'Part 13. Lets the heaters work as a team. The real cable is 10 ft.');
 }
 
+/** The way of a cord to one pump. Direct: behind the pump. With main pipes: between the runs of the loop, then forward over the pump. */
+function cordWay(asm, plan, out, leave, into, behind, i) {
+  const { electrical: e, loop } = asm.ctx.layout;
+  if (plan.direct) {
+    const y = e.pump_cord_height + i;
+    return [[Math.min(out[0] - 4, into[0] + 6), y, behind], [into[0] + 3, y, behind], [into[0], into[1] + 5, into[2] - 5]];
+  }
+  const y = loop.cord_height + i * loop.cord_apart;
+  const turn = Math.sign(into[0] - out[0]);
+  return [[out[0] + leave[0] * 3 + turn * 2, y + 4, loop.cord_depth - 4], [out[0] + turn * 8, y, loop.cord_depth], [into[0] - turn * 4, y, loop.cord_depth], [into[0], y, into[2] - 5], [into[0], y - 6, into[2]]];
+}
+
 function pumpCords(asm, plan, from, leave, source, pumps) {
+  const e = asm.ctx.layout.electrical;
   pumps.forEach((pump, i) => {
     const into = pump.anchors.conduit;
+    const behind = pump.frame.o[2] - e.pump_cord_behind;
     const out = add(from, [0, leave[0] ? i * 1.2 : 0, 0]);
-    const side = asm.ctx.layout.electrical;
-    const right = -side.control_left_of_tank - 5;
-    drawCord(asm, `cord-pump-${i + 1}`, `Power to pump ${i + 1}`, [out, add(out, leave), [right, (out[1] + into[1]) / 2 + 2, out[2] + 1], [into[0] + 8, into[1] + 1.8, out[2] + 4], add(into, [2.5, 1.6, -5]), add(into, [0, 1.3, 0]), into], 'cable', [source, pump],
+    drawCord(asm, `cord-pump-${i + 1}`, `Power to pump ${i + 1}`, [out, add(out, leave), ...cordWay(asm, plan, out, leave, into, behind, i), add(into, [0, 1.6, 0]), into], 'cable', [source, pump],
       plan.pumps > 1 ? 'The pump control turns this pump on and off.' : 'The aquastat turns the pump on and off.');
   });
 }
@@ -92,13 +104,13 @@ export function controls(asm, plan, pumps, well, recirc) {
   const outlet = placeAt(asm, 'outlet', at(e.outlet_height), { line: 'Power' });
   const aquastat = placeAt(asm, 'control', at(e.aquastat_height), { line: 'Power' });
   const box = shared && placeShapes(asm, 'pump-control', controlBox(e.pump_control, [x, e.pump_control_height, front]), {
-    name: 'Pump control', note: 'Part 16. Runs the pumps in turn. No model is picked in the PDFs, so this box is only a stand-in.', line: 'Power', label: 'Pump control', near: [stand.id],
+    name: 'Pump control', note: 'Part 16. Turns on every pump when the aquastat calls for heat. No model is picked, so this box is only a stand-in.', line: 'Power', label: 'Pump control', near: [stand.id],
   });
   const plug = outlet.anchors.top;
   const power = aquastat.anchors.power;
   drawCord(asm, 'cord-control', 'Power cord to aquastat', [plug, add(plug, [0, 0, 1.2]), add(plug, [-1.7, 2, 1]), add(power, [-0.3, -1.4, 0]), power], 'cable', [outlet, aquastat]);
   // With two or more pumps the cords leave the side of the pump control, clear of the aquastat below it.
-  const [source, from, leave] = shared ? [box, [x - e.pump_control[0] / 2, e.pump_control_height + 1, front + 2], [-1, 0, 0]] : [aquastat, aquastat.anchors.pump, [0, -1.5, 0]];
+  const [source, from, leave] = shared ? [box, [x + e.pump_control[0] / 2, e.pump_control_height + 1, front + 2], [1, 0, 0]] : [aquastat, aquastat.anchors.pump, [0, -1.5, 0]];
   if (shared) {
     const a = add(aquastat.frame.o, [0.7, asm.ctx.part('control').height, 1]);
     drawCord(asm, 'cord-signal', 'Aquastat to pump control', [a, [a[0], (a[1] + e.pump_control_height) / 2, a[2]], [a[0], e.pump_control_height, a[2]]], 'cableGray', [aquastat, box], 'Tells the pump control when the tank needs heat.');
